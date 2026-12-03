@@ -1,10 +1,11 @@
-import './puzzle-legacy-core.js';
-import './puzzle-v2-core.js';
-import './puzzle-v3-core.js';
-import './puzzle-v4-core.js';
-import './puzzle-v5-core.js';
-import './puzzle-v6-core.js';
-import './puzzle-core.js';
+// Puzzle cores are pinned to an immutable commit of greenneeg-sketch/dailykit (dist/) and bundled at deploy time.
+import 'https://cdn.jsdelivr.net/gh/greenneeg-sketch/dailykit@66a8b6ffaf3590970e1573668953fbaaaefb65f9/dist/puzzle-legacy-core.js';
+import 'https://cdn.jsdelivr.net/gh/greenneeg-sketch/dailykit@66a8b6ffaf3590970e1573668953fbaaaefb65f9/dist/puzzle-v2-core.js';
+import 'https://cdn.jsdelivr.net/gh/greenneeg-sketch/dailykit@66a8b6ffaf3590970e1573668953fbaaaefb65f9/dist/puzzle-v3-core.js';
+import 'https://cdn.jsdelivr.net/gh/greenneeg-sketch/dailykit@66a8b6ffaf3590970e1573668953fbaaaefb65f9/dist/puzzle-v4-core.js';
+import 'https://cdn.jsdelivr.net/gh/greenneeg-sketch/dailykit@66a8b6ffaf3590970e1573668953fbaaaefb65f9/dist/puzzle-v5-core.js';
+import 'https://cdn.jsdelivr.net/gh/greenneeg-sketch/dailykit@66a8b6ffaf3590970e1573668953fbaaaefb65f9/dist/puzzle-v6-core.js';
+import 'https://cdn.jsdelivr.net/gh/greenneeg-sketch/dailykit@66a8b6ffaf3590970e1573668953fbaaaefb65f9/dist/puzzle-core.js';
 const C=globalThis.PuzzleCore,Legacy=globalThis.PuzzleLegacyCore,V2=globalThis.PuzzleV2Core,V3=globalThis.PuzzleV3Core,V4=globalThis.PuzzleV4Core,V5=globalThis.PuzzleV5Core,V6=globalThis.PuzzleV6Core;
 const allowed=new Set(['https://dailykit.site','https://www.dailykit.site','https://haru-everyday-tools.circle-1110.chatgpt.site']);
 const sha=async(s)=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)))).map(n=>n.toString(16).padStart(2,'0')).join('');
