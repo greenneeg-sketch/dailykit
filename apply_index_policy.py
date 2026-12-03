@@ -8,6 +8,7 @@ import pathlib,re
 D=pathlib.Path(__file__).parent/'dist'
 # 설명·예시가 충분한 도구 + 사이트 기본 페이지 + 가이드 + 대표 게임
 INDEXED={'', 'split','compound','pdf-jpg','resize','stock-average','capital-gains','lunar',
+ 'loan','savings','pay','vat','business-days','age','dday','count','id-photo','metadata',  # 2026-12-03 tool_content_boost.py로 보강
  'about','privacy','terms','contact','quality','install',
  'category/time','category/math','category/markets','category/images','category/random','category/text',
  'guides','guides/image-submission','guides/pdf-or-jpg','guides/image-privacy','guides/compound-results','guides/split-bill','guides/text-cleanup',
@@ -30,5 +31,8 @@ def keep(u):
   loc=re.search(r'<loc>https://dailykit\.site/(.*?)</loc>',u).group(1).strip('/')
   return loc in INDEXED
 kept=[re.sub(r'<xhtml:link[^>]*/>','',u) for u in urls if keep(u)]  # 영어판은 noindex라 hreflang 대체 링크도 뺀다
+have={re.search(r'<loc>https://dailykit\.site/(.*?)</loc>',u).group(1).strip('/') for u in kept}
+for sl in sorted(INDEXED-have):  # 새로 색인 대상에 넣은 페이지는 사이트맵에 추가
+  if (D/sl/'index.html').exists() or sl=='':kept.append(f'<url><loc>https://dailykit.site/{sl+"/" if sl else ""}</loc></url>')
 sm.write_text(head+''.join(kept)+'</urlset>\n',encoding='utf-8')
 print(changed,'sitemap',len(urls),'->',len(kept))
