@@ -3,7 +3,7 @@
 const KEYS=['haru-favorites','haru-puzzle-v1','haru-sudoku-v1','haru-apple-stage-v1','haru-apple-v1','haru-game-history-v1'];
 const num=(v,max=1e10)=>Number.isFinite(v)&&v>=0?Math.min(max,Math.floor(v)):0;
 const obj=v=>v&&typeof v==='object'&&!Array.isArray(v)?v:{};
-function stages(raw,sudoku=false){const out={};for(const [k,v] of Object.entries(obj(raw))){if(!/^\d+$/.test(k)||+k<1||+k>(sudoku?120:600)||!v||![1,2,3].includes(v.stars))continue;out[k]=sudoku?{stars:v.stars,ms:num(v.ms)}:{stars:v.stars,score:num(v.score)};}return out}
+function stages(raw,sudoku=false){const out={};for(const [k,v] of Object.entries(obj(raw))){if(!/^\d+$/.test(k)||+k<1||+k>(sudoku?120:1200)||!v||![1,2,3].includes(v.stars))continue;out[k]=sudoku?{stars:v.stars,ms:num(v.ms)}:{stars:v.stars,score:num(v.score)};}return out}
 function clean(key,value){const v=obj(value);switch(key){case 'haru-favorites':return Array.isArray(value)?[...new Set(value.filter(x=>typeof x==='string'&&/^[a-z0-9-]{1,50}$/.test(x)))].slice(0,150):[];
 case 'haru-puzzle-v1':return {version:1,resetEpoch:'2026-10-28-reset-1',stages:v.resetEpoch==='2026-10-28-reset-1'?stages(v.stages):{},active:null,sound:!!v.sound,boostBag:Object.fromEntries(['tap','row','col','scatter','shuffle'].map(k=>[k,num(v.boostBag?.[k],999999)]))};
 case 'haru-sudoku-v1':return {version:1,stages:stages(v.stages,true),difficulty:num(v.difficulty,3),active:null};

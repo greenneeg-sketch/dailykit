@@ -1,5 +1,5 @@
 (function(root){
-'use strict';const N=8,COUNT=N*N,COLORS=6,LEVEL_COUNT=600,SPECIALS=['row','col','bomb','rainbow','fly'];
+'use strict';const N=8,COUNT=N*N,COLORS=6,LEVEL_COUNT=1200,SPECIALS=['row','col','bomb','rainbow','fly'];
 function rng(seed){let x=Number(seed)>>>0;return()=>{x=(Math.imul(x,1664525)+1013904223)>>>0;return x/4294967296}}
 function active(tile){return !!tile&&tile.c!==-2}
 function adjacent(a,b){return Number.isInteger(a)&&Number.isInteger(b)&&a>=0&&b>=0&&a<64&&b<64&&(Math.abs(a-b)===8||Math.floor(a/8)===Math.floor(b/8)&&Math.abs(a-b)===1)}
@@ -42,7 +42,8 @@ function advancedLevel(n){
 function expertLevel(n){
  // Twelve mission patterns per circuit; gentle interludes precede combination finales.
  // Difficulty stays bounded, rather than growing obstacle counts beyond the 64-cell board.
- const band=Math.floor((n-121)/48),chapter=Math.floor((n-121)/6),kind=(n-121)%12;
+ // 601단계부터는 600단계 난이도(band 9)에서 120단계마다 1씩만 올라 1200단계에서 band 13에 머문다.
+ const band=n<=600?Math.floor((n-121)/48):9+Math.floor((n-601)/120),chapter=Math.floor((n-121)/6),kind=(n-121)%12;
  const c=(chapter+kind+1)%6,other=(c+2+chapter%3)%6,third=(c+1)%6;
  const collect=(color,target)=>({type:'collect',c:color,target}),dust=target=>({type:'dust',target}),locks=target=>({type:'locks',target}),score=target=>({type:'score',target});
  const goals=[
