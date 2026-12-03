@@ -1,0 +1,17 @@
+(function(root){
+ const GameCore={
+  rng(seed){let s=2166136261;for(const c of String(seed)){s^=c.charCodeAt(0);s=Math.imul(s,16777619)}return()=>{s+=0x6D2B79F5;let t=Math.imul(s^s>>>15,s|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}},
+  day(){return new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())},
+  rounds(seed){const rng=this.rng(seed),kinds=['time','cut','color','coins','memory'];let rows=[];for(let cycle=0;cycle<2;cycle++){let deck=[...kinds];for(let i=4;i>0;i--){let j=Math.floor(rng()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]]}for(const type of deck)rows.push({type,level:cycle,seed:Math.floor(rng()*1e9)})}return rows},
+  mission(seed,index){const r=this.rng(seed+':'+Math.floor(index/5)),deck=['time','cut','color','coins','memory'];for(let i=4;i>0;i--){const j=Math.floor(r()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]]}return{type:deck[index%5],level:Math.min(8,Math.floor(index/5)),seed:Math.floor(this.rng(seed+':mission:'+index)()*1e9)}},
+  parseChallenge(search){const p=new URLSearchParams(search),seed=p.get('challenge');if(p.get('v')!=='3'||!seed||! /^[a-zA-Z0-9.-]{1,100}$/.test(seed))return null;const raw=p.get('target');if(!raw||!/^\d{1,6}$/.test(raw))return null;const target=Number(raw);if(target>600000)return null;const name=p.get('from')||'';return{seed,target,name:/^[\p{L}\p{N} _-]{1,12}$/u.test(name)?name:''}},
+  challengeURL(origin,path,seed,target,name){const url=new URL(path,origin);url.search=new URLSearchParams({v:'3',challenge:seed,target:String(target),from:name}).toString();return url.toString()},
+  milestone({score,previous,round,combo,target,seen}){const list=[];if(target!==null&&score>target&&!seen.has('friend'))list.push({id:'friend',kind:'friend'});if(previous>0&&score>previous&&!seen.has('best'))list.push({id:'best',kind:'best'});if((round===10||round===20||round===30||round===50)&&!seen.has('round'+round))list.push({id:'round'+round,kind:'round',value:round});if(combo===5||combo===10){const id='combo'+combo;if(!seen.has(id))list.push({id,kind:'combo',value:combo})}for(const item of list)seen.add(item.id);return list},
+  coinPuzzle(seed,level){const rng=this.rng(seed),count=6+Math.min(3,Math.floor(level/3)),values=Array.from({length:count},()=>[10,20,50,100][Math.floor(rng()*4)]),indices=Array.from({length:count},(_,i)=>i);for(let i=count-1;i>0;i--){const j=Math.floor(rng()*(i+1));[indices[i],indices[j]]=[indices[j],indices[i]]}const solution=indices.slice(0,2+Math.floor(rng()*(count-2)));return{values,target:solution.reduce((sum,i)=>sum+values[i],0),solution}},
+  penalty(base){return base<500?1500:base<750?700:0},
+  timeGain(type,base,level){return base<750?0:Math.round(({time:2.4,cut:.9,color:.8,coins:1.8,memory:1.8}[type]||0)*(base-650)/350*Math.max(.35,1-level*.08)*1000)},
+  score(type,value){if(!Number.isFinite(value))return 0;if(type==='time')return Math.max(0,Math.round(1000*(1-Math.abs(value)/900)));if(type==='cut')return Math.max(0,Math.round(1000*(1-Math.abs(value)/.35)));return Math.max(200,Math.round(1000- Math.min(800,Math.max(0,value)*60)))},
+  reward(base,combo){return base>=600?Math.min(200,combo*20):0},
+  rank(records,run){const sorted=[...records,run].sort((a,b)=>b.score-a.score||a.at-b.at);return{rows:sorted,rank:sorted.indexOf(run)+1}}
+ };if(typeof module!=='undefined')module.exports=GameCore;else root.GameCore=GameCore;
+})(typeof globalThis!=='undefined'?globalThis:this);

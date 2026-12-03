@@ -1,0 +1,14 @@
+{
+  "version": "0.3.0",
+  "digest": "ac8ef91b0520dbf7c588fd695a5e66c291a079454ecdb9b6dc9778d75f7bc42e",
+  "archiveBytes": 5936750,
+  "extractedBytes": 13720496,
+  "files": 484,
+  "offlineToolCount": 54,
+  "onlineTools": [
+    "exchange",
+    "gold",
+    "crypto",
+    "market-dashboard"
+  ]
+}

@@ -1,0 +1,4 @@
+export const MAX_EXPORT=100*1024*1024,CHUNK_BYTES=384*1024;
+export function safeName(name:string,mime:string){const clean=name.normalize('NFKC').replace(/[^\p{L}\p{N}._-]/gu,'_').slice(0,110).replace(/^\.+/,'')||'dailykit-file';const ext:{[key:string]:string}={'application/pdf':'pdf','application/zip':'zip','image/jpeg':'jpg','image/png':'png','image/webp':'webp','text/plain':'txt'};return /\.[a-z0-9]{1,8}$/i.test(clean)?clean:clean+(ext[mime]?'.'+ext[mime]:'');}
+export function validStart(d:any){return d&&/^[a-z0-9-]{1,64}$/.test(d.id)&&typeof d.name==='string'&&d.name.length<=300&&typeof d.mime==='string'&&d.mime.length<=100&&Number.isInteger(d.size)&&d.size>=0&&d.size<=MAX_EXPORT;}
+export function validChunk(d:any,expected:number){return Number.isInteger(d.index)&&d.index===expected&&typeof d.data==='string'&&d.data.length<=CHUNK_BYTES*4/3+8&&/^[A-Za-z0-9+/]*={0,2}$/.test(d.data)&&d.data.length%4===0;}

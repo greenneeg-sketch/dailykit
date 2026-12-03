@@ -1,0 +1,328 @@
+이 브라우저가 읽을 수 없는 사진이에요. JPG, PNG, WebP 파일로 다시 선택해 주세요.	This browser cannot read the image. Please choose a JPG, PNG, or WebP file.
+사진은 이 기기에서만 처리해요. 최대 30MB, 4,000만 픽셀.	Images stay on your device. Maximum: 30 MB and 40 million pixels.
+크기는 1~16,000px, 총 4,000만 픽셀 이하로 입력하세요.	Enter 1–16,000 pixels per side, up to 40 million pixels in total.
+사진을 선택하면 미리보기가 나타납니다.	Choose an image to see a preview.
+목록과 인원을 확인해 주세요. 최대 5,000개까지 가능해요.	Check the list and requested count. Up to 5,000 entries are supported.
+변경한 명단을 먼저 적용해 주세요. 기존 차수는 초기화돼요.	Apply your updated list first. This will reset the existing rounds.
+사진을 변환하지 못했어요. 크기를 줄여 다시 시도해 주세요.	Image conversion failed. Try a smaller image.
+이 용량까지 줄일 수 없어요. 목표 용량을 높여 주세요.	This target size could not be reached. Try a larger target.
+목록을 불러오지 못했어요. 연결 후 새로고침해 주세요.	Could not load the tool list. Reconnect and refresh.
+소리 알림은 화면이 켜진 상태에서 사용하세요.	Keep your screen on for the sound alert.
+복사를 지원하지 않아요. 결과를 직접 선택해 주세요.	Copy is unavailable. Select and copy the result manually.
+사진 위를 드래그해서 가릴 영역을 지정하세요.	Drag across the image to cover an area.
+분은 0~1440, 초는 0~59로 입력해 주세요.	Enter 0–1440 minutes and 0–59 seconds.
+일수는 ±365,000 범위의 정수로 입력하세요.	Enter a whole number of days between −365,000 and 365,000.
+이 브라우저에서는 전체화면을 지원하지 않아요.	Fullscreen is not supported in this browser.
+중복 없는 이름을 1~100명 입력해 주세요.	Enter 1–100 distinct names.
+차수별 정수 금액과 참석자를 확인해 주세요.	Check each round’s whole-number amount and participants.
+개 영역을 가렸어요. 저장 전 확인하세요.	 areas covered. Check before saving.
+목표는 1~50,000KB로 입력하세요.	Enter a target of 1–50,000 KB.
+생년월일은 기준일보다 늦을 수 없어요.	The birth date cannot be after the reference date.
+가격·수량·용량은 0보다 커야 해요.	Prices, quantities, and sizes must be greater than zero.
+4,000만 픽셀 이하 사진을 선택해 주세요.	Choose an image with no more than 40 million pixels.
+0 이상의 올바른 숫자를 입력해 주세요.	Enter valid numbers greater than or equal to zero.
+차수별 금액과 참석자를 확인하세요.	Check the amount and attendees for each round.
+정리한 내용이 여기에 표시됩니다.	Your cleaned text will appear here.
+비교 상품 최종 개당 가격 (원)	Comparison price per item (KRW)
+할인율은 100% 이하여야 해요.	The discount cannot exceed 100%.
+값을 입력해 주세요.	Enter your values.
+정리할 텍스트를 입력해 주세요.	Enter some text to clean up.
+기준 시간 (현재 기기 시간)	Reference time (your device time zone)
+개수는 정수로 입력해 주세요.	Enter whole-number quantities.
+이 기기의 기록을 삭제했어요.	Local records have been cleared.
+여기에 입력하거나 붙여넣으세요	Type or paste your text here
+30MB 이하 사진을 선택해 주세요.	Choose an image smaller than 30 MB.
+오늘의 메뉴를 골라 보세요.	Pick an idea for your next meal.
+행사 상품 개당 가격 (원)	Deal price per item (KRW)
+목록을 확인하고 시작하세요.	Check your list, then make a selection.
+비교 상품이 더 저렴해요.	The comparison item is cheaper.
+가로 기준 원본 비율 유지	Keep original ratio using width
+묶음 행사가 더 저렴해요.	The bundle deal is cheaper.
+항목을 한 줄씩 입력하세요	Enter one item per line
+설정한 시간이 끝났어요!	Time is up!
+타이머가 실행 중이에요.	The timer is running.
+사진을 처리하고 있어요…	Processing your image…
+입력값을 확인해 주세요.	Please check your inputs.
+타이머를 초기화했어요.	The timer has been reset.
+날짜를 입력해 주세요.	Enter a date.
+시간을 입력해 주세요.	Enter a time.
+매일 쓰기 좋은 도구	Tools for everyday life
+어느 쪽이 더 쌀까?	Compare prices
+시작일에서 더할 일수	Days to add to the start date
+단위 가격이 같아요.	Both unit prices are equal.
+목표 용량 (KB)	Target size (KB)
+오늘은 어떤 종류?	Choose a cuisine
+두 날짜의 차이:	Days between dates:
+추가 쿠폰 (원)	Additional coupon (KRW)
+바로 오늘이에요!	Today is the day!
+행사 상품 개당	Deal price per item:
+도시별 시간 확인	Compare city times
+마지막 영역 취소	Undo last area
+비교 상품 개당	Comparison price per item:
+미리보기 만들기	Create preview
+할인 가격 계산	Calculate discount
+남은 날짜 확인	Calculate countdown
+개의 작은 도움	 handy tools
+시작일 포함:	Including the start date:
+가격이 같아요.	Both prices are equal.
+개당 가격 비교	Compare per-item prices
+일 남았어요.	 days remaining.
+일 지났어요.	 days ago.
+중복 줄 제거	Remove duplicate lines
+가로 (px)	Width (px)
+할인율 (%)	Discount (%)
+세로 (px)	Height (px)
+총가격 (원)	Total price (KRW)
+복사했어요.	Copied.
+빈 줄 삭제	Remove empty lines
+공백 제외	Without whitespace:
+정가 (원)	Original price (KRW)
+투명도 유지	Preserve transparency
+시작일에서	From the start date:
+한 개 용량	Size per item
+룰렛 돌리기	Spin the wheel
+개 · 줄	 words · lines:
+자르기 비율	Crop aspect ratio
+공백 포함	With whitespace:
+금액 (원)	Amount (KRW)
+저렴해요.	 cheaper.
+명단 적용	Apply names
+완료 ·	Done ·
+작은 사진	Smaller photos
+날짜 계산	Calculate dates
+일 후:	 days later:
+무료 개수	Free items
+카페 가기	Visit a cafe
+시간·날짜	Time & date
+사진 도구	Image tools
+메뉴 뽑기	Pick a meal
+출력 형식	Output format
+팀 나누기	Make teams
+웹 이미지	Web images
+영화 보기	Watch a movie
+연 나이	Calendar-year difference:
+사진 저장	Save image
+비교 단위	Comparison unit
+글자 도구	Text tools
+차수 추가	Add a round
+공백 정리	Clean spaces
+선택·추첨	Random picks
+금융·시세	Money & markets
+결과 복사	Copy result
+지불 개수	Items paid for
+뽑을 인원	Number of winners
+목표 날짜	Target date
+나이 계산	Calculate age
+생활 계산	Everyday math
+원 절약	 KRW saved
+정사각형	Square
+일시정지	Pause
+생년월일	Birth date
+전체화면	Fullscreen
+정산하기	Split expenses
+산책하기	Take a walk
+즐겨찾기	Favorites
+참가자 (이름을 한 줄씩)	Participants (one name per line)
+한 줄에 하나씩	one per line
+최근 사용한 도구	Recently used
+사진 선택	Choose an image
+시작일	Start date
+종료일	End date
+참가자	Participants
+참석자	Attendees
+팀 수	Number of teams
+기준일	Reference date
+로스앤젤레스	Los Angeles
+시드니	Sydney
+런던	London
+파리	Paris
+도쿄	Tokyo
+서울	Seoul
+뉴욕	New York
+민수	Alex
+지수	Sam
+서준	Jordan
+도윤	Casey
+서연	Riley
+하은	Taylor
+비빔밥	Bibimbap
+김치찌개	Kimchi stew
+돈가스	Pork cutlet
+초밥	Sushi
+쌀국수	Pho
+짜장면	Black bean noodles
+샌드위치	Sandwich
+파스타	Pasta
+제육볶음	Spicy pork stir-fry
+냉면	Cold noodles
+된장찌개	Soybean paste stew
+불고기	Bulgogi
+짬뽕	Spicy seafood noodles
+볶음밥	Fried rice
+마파두부	Mapo tofu
+우동	Udon
+소바	Soba
+피자	Pizza
+리소토	Risotto
+한식	Korean
+중식	Chinese
+일식	Japanese
+양식	Western
+최신 시세 조회 실패. 표가 남아 있다면 이전 조회값입니다. 연결을 확인하고 다시 눌러 주세요.	Could not fetch current prices. Any table below shows an earlier snapshot. Reconnect and try again.
+전일 대비는 UTC 0시(한국 오전 9시) 기준이며 24시간 등락률이 아닙니다.	Daily change is measured from midnight UTC (9 a.m. in Korea), not a rolling 24-hour change.
+문자 사이는 공백, 단어 사이는 / 로 구분하세요.	Separate letters with spaces and words with /.
+부가세·세공비·거래 수수료 제외. 실제 금 매입·매도 가격이 아닙니다.	Excludes tax, workmanship, and fees. These are not retail gold buy/sell quotes.
+화면이 열려 있을 때 60초마다 조회	Refreshes every 60 seconds while the page is visible
+하루 단위 참고환율	Daily reference rates
+주요 통화 → 원화	Major currencies → KRW
+환율을 불러오지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.	Could not load exchange rates. Check your connection and try again.
+소리는 모스부호 600자까지 재생할 수 있어요. 내용을 줄여 주세요.	Audio supports up to 600 Morse symbols. Please shorten the message.
+속도 5~40, 음높이 200~1200 범위로 입력하세요.	Enter a speed of 5–40 WPM and a pitch of 200–1200 Hz.
+주요 코인 시세를 불러오고 있어요…	Loading crypto prices…
+금값을 불러오지 못했어요. 잠시 후 다시 조회해 주세요.	Could not load the gold price. Try again shortly.
+환율을 불러오지 못해 원화 환산을 표시할 수 없어요.	KRW conversion is unavailable because the exchange rate could not be loaded.
+내 금의 함량 가치 계산	Estimate the value of your gold content
+모스부호표 보기	View the Morse alphabet
+순금 1g · 원화 환산	Pure gold, 1 g · estimated KRW value
+순금 1돈 · 원화 환산	Pure gold, 1 don · estimated KRW value
+국제 금값을 불러오고 있어요…	Loading the gold spot price…
+환율을 불러오고 있어요…	Loading exchange rates…
+이 브라우저에서는 소리를 재생할 수 없어요.	Audio playback is unavailable in this browser.
+최신 가격을 다시 확인한 뒤 계산해 주세요.	Refresh the price before calculating.
+시세는 30초 후 다시 조회할 수 있어요.	Please wait 30 seconds between price requests.
+국제 금 현물 · 참고 시세	Global gold spot · reference price
+예: SOS 또는 ... --- ...	Example: SOS or ... --- ...
+예상 최종 금액 · 세전	Estimated final value · before tax
+중량은 0~10억으로 입력해 주세요.	Enter a weight from 0 to 1 billion.
+결과를 직접 선택해 복사해 주세요.	Select the result and copy it manually.
+올바른 환율 응답을 받지 못했어요.	The rate provider returned an invalid response.
+시세 제공자가 응답하지 않아요 (	The price provider did not respond (
+5분 이상 지난 체결값이 있어요.	Some trades are more than 5 minutes old.
+업비트 원화 마켓	Upbit KRW market
+10초 후 다시 조회해 주세요.	Please wait 10 seconds before refreshing.
+모든 값을 입력해 주세요.	Complete all fields.
+지연 시세 또는 휴장 ·	Delayed price or market closed ·
+금 함량 참고 가치 ·	Estimated gold-content value ·
+오래된 저장 환율 ·	Older cached rates ·
+마지막 확인 가격 ·	Last observed price ·
+실효 연 수익률 (%)	Effective annual return (%)
+금액을 입력해 주세요.	Enter an amount.
+일부 종목 응답 누락	Some coins are missing from the response
+최근 체결 (KST)	Last trade (KST)
+현재 환율 확인 불가	Current rates unavailable
+최신 시세 확인 실패	Current price check failed
+모스부호 재생 중…	Playing Morse code…
+매월 적립금 (원)	Monthly deposit (KRW)
+마지막 제공 시각	Last provider timestamp:
+결과를 복사했어요.	Result copied.
+모스부호 → 문자	Morse → text
+재생을 멈췄어요.	Playback stopped.
+돈 (3.75g)	don (3.75 g)
+재생이 끝났어요.	Playback complete.
+문자 → 모스부호	Text → Morse
+초기 금액 (원)	Initial amount (KRW)
+금값 조회 실패	Gold price lookup failed
+음높이 (Hz)	Pitch (Hz)
+시각 정보 없음	Timestamp unavailable
+제공자 기준:	Provider timestamp:
+트로이온스 ·	troy oz ·
+속도 (WPM)	Speed (WPM)
+24시간 거래대금	24-hour volume
+다음 예정:	Next scheduled update:
+현재가 (원)	Price (KRW)
+오래된 환율	Older exchange rate
+조회 완료:	Fetched:
+시세 새로고침	Refresh prices
+환산 환율:	Exchange rate:
+순금 가정	assumed pure gold
+환산할 금액	Amount to convert
+1단위당 원화	KRW per unit
+환율 기준	Rate timestamp:
+통화 바꾸기	Swap currencies
+기간 (년)	Duration (years)
+변환했어요.	Converted.
+금값 기준	Gold timestamp:
+납입 원금	Total contributions
+정보 없음	Unavailable
+소리 듣기	Play audio
+예상 금액	Estimated value
+복리 계산	Calculate growth
+출발 통화	From currency
+변환 방향	Direction
+수익·손실	Gain / loss
+환율 확인	Check rates
+전일 대비	Daily change
+재생 중지	Stop audio
+적립 시점	Deposit timing
+도착 통화	To currency
+도지코인	Dogecoin
+매월 말	End of each month
+이더리움	Ethereum
+매월 초	Start of each month
+비트코인	Bitcoin
+솔라나	Solana
+리플	XRP
+금액은 0 이상, 수익률은 −100% 초과~1,000%, 기간은 0~100년 정수로 입력하세요.	Enter nonnegative amounts, a return above −100% and up to 1,000%, and 0–100 whole years.
+계산 결과가 너무 큽니다. 수익률이나 기간을 줄여 주세요.	The result is too large. Reduce the return or duration.
+빈 단어가 있어요. / 구분을 확인하세요.	There is an empty word. Check the / separators.
+금액과 통화를 확인해 주세요.	Check the amount and currencies.
+변환할 문자를 입력해 주세요.	Enter text to convert.
+가격과 중량을 확인해 주세요.	Check the price and weight.
+모스부호를 입력해 주세요.	Enter Morse code.
+알 수 없는 모스부호:	Unrecognized Morse code:
+지원하지 않는 문자:	Unsupported characters:
+변환할 내용	Text to convert
+텍스트	Text
+단어	Words:
+순도	Purity
+기간	Duration
+통화	Currency
+변환	Convert
+온스	oz
+지연	Delayed
+손실	Loss
+중량	Weight
+수익	Gain
+코인	Coin
+단위	Unit
+출처:	Source:
+금값:	Gold price:
+업비트	Upbit
+억 원	 × 100M KRW
+초기화	Reset
+최종	Final:
+합계	Total:
+원본	Original
+상품	Product
+기록	Record
+시작	Start
+뽑기	Pick
+가로	Landscape
+전체	All
+세로	Portrait
+계속	Resume
+후보	Options
+개수	Quantity
+삭제	Remove
+예상	Estimated
+만	Age:
+총	Total:
+팀 ·	 team ·
+차	 round
+당	 per unit:
+가	 is
+원	 KRW
+분	 min
+자	 chars
+초	 s
+세	 years
+개	 items
+일	 days
+년	 years
+
+탐색 경로	Breadcrumb
+
+실시간 디지털 세계시계	Digital World Clock
+실시간 디지털 세계시계·시차 비교 | 하루도구	Digital World Clock & Time Zone Converter | Daily Kit
+런던·서울·뉴욕 등 주요 도시의 현재 시간을 실시간으로 확인하세요. 12·24시간 표시, 도시 순서 저장, 날짜별 시차와 서머타임 비교를 지원합니다.	Live digital clocks for London, Seoul, New York and more. Switch 12/24-hour formats, reorder cities and compare a chosen date with automatic daylight-saving offsets.
+접속하면 주요 도시의 현재 시각이 바로 표시됩니다. 12·24시간 표시를 바꾸거나 화살표로 도시 순서를 저장하세요. 다른 날짜의 시간 비교를 열고 기기 현지 시간을 입력하면 고정된 시각을 비교하며, 실시간으로 돌아가기를 누르면 현재 시각을 다시 보여줍니다.	Live city clocks appear immediately. Switch 12/24-hour format or use the arrow buttons to save your city order. Open Compare another date & time to enter a time in your device time zone; Back to live restores the ticking clocks.

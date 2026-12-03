@@ -1,0 +1,131 @@
+환율은 ExchangeRate-API, 금값은 Gold API, 코인 가격은 업비트 API에 브라우저가 직접 요청합니다. 이때 해당 제공자는 IP 주소와 요청 정보를 처리할 수 있습니다. 입력한 금액·모스부호·사진은 전송하지 않습니다. 환율 응답은 기기에 최대 24시간 캐시하며 기준 시각을 표시합니다. 금·코인 가격은 현재 화면 메모리에만 보관합니다.	Your browser requests exchange rates from ExchangeRate-API, gold prices from Gold API, and crypto prices from Upbit. These providers may process your IP address and request details. Your amounts, Morse text, and photos are not sent. Exchange rates may be cached on your device for up to 24 hours, with their timestamp shown. Gold and crypto quotes are kept only in the current page’s memory.
+한 번 방문한 계산·변환 도구 페이지는 준비가 끝나면 오프라인에서도 사용할 수 있습니다. 최신 환율·금·코인 시세 조회에는 인터넷 연결이 필요합니다. 브라우저가 저장 공간을 정리하면 다시 연결해야 합니다. 타이머 알람은 화면이 켜진 상태에서 사용하세요.	Once a calculator or converter page has been cached, it can work offline. Current exchange rates, gold prices, and crypto prices require an internet connection. If your browser clears storage, reconnect to download the pages again. Keep your screen on for timer alerts.
+복리는 이전에 발생한 수익까지 다음 기간의 원금에 포함하는 계산 방식입니다. 추가 적립이 없으면 미래 금액은 초기 원금 × (1 + 연 수익률)^기간입니다. 예를 들어 100만 원을 연 5%로 2년간 유지하면 세전 110만 2,500원이 됩니다.	Compound growth includes earlier gains in the balance used for the next period. Without additional deposits, future value equals the initial amount × (1 + annual return)^years. For example, 1,000,000 KRW at 5% annually becomes 1,102,500 KRW after two years, before tax.
+달러 기준 환율표에서 대상 통화 환율을 출발 통화 환율로 나눈 뒤 금액을 곱합니다. 달러·유로·엔·위안·파운드 등 제공자가 지원하는 통화를 선택할 수 있습니다. 엔화는 표에서 1엔 기준으로 표시하므로 은행의 100엔 고시와 구분하세요.	Divide the destination rate by the source rate in the USD-based table, then multiply by the amount. Choose from the provider’s supported currencies, including USD, EUR, JPY, CNY, and GBP. JPY is shown per 1 yen, unlike bank quotes that may use 100 yen.
+한 돈은 3.75g입니다. 국제 금값은 일반 온스가 아닌 트로이온스 기준이며, 1트로이온스는 31.1034768g입니다. 한 돈의 원화 참고 가치는 온스당 달러 가격 ÷ 31.1034768 × 3.75 × 달러/원 환율로 계산합니다.	One don is 3.75 grams. Gold uses troy ounces, not ordinary ounces: 1 troy ounce equals 31.1034768 grams. The estimated KRW value of one don is the USD price per ounce ÷ 31.1034768 × 3.75 × the USD/KRW rate.
+하루도구는 일반적인 생활 편의를 위한 도구입니다. 계산 및 편집 결과는 사용자가 확인한 후 이용해야 합니다. 타이머는 잠금 화면과 백그라운드에서 알람을 보장하지 않으므로 중요한 일정의 유일한 알림 수단으로 사용하지 마세요.	Haru Tools provides general-purpose everyday utilities. Review calculations and edited files before using them. Timer alerts are not guaranteed on a locked screen or in the background, so do not rely on this timer as your only reminder for important events.
+업비트 원화 마켓의 최근 체결가를 표시합니다. 비트코인 BTC, 이더리움 ETH, 리플 XRP, 솔라나 SOL, 도지코인 DOGE를 한 화면에서 비교할 수 있습니다. 거래소 간 가격 차이와 거래 수수료는 반영하지 않습니다.	Use the tabs to see Upbit KRW or Binance spot USDT prices. USDT is not USD cash. Compare Bitcoin (BTC), Ethereum (ETH), XRP, Solana (SOL), and Dogecoin (DOGE). Prices on other exchanges and trading fees are not included.
+일반 도구에 입력한 사진, 문장, 계산 값은 브라우저 안에서 처리하며 하루도구 서버로 전송하지 않습니다. 미니게임 전체 순위표의 전송 항목은 아래에서 별도로 안내합니다. 페이지 제공 과정에서 호스팅 서비스는 IP 주소, 접속 시간, 요청 경로 등 접속 정보를 처리할 수 있습니다.	Photos, text and calculation inputs in ordinary tools are processed in your browser and are not sent to a Daily Kit server. Data sent for global mini-game rankings is described separately below. The hosting provider may process connection information such as your IP address, access time, and requested URL when serving pages.
+점(.)은 짧은 신호, 선(-)은 긴 신호입니다. 선의 길이는 점의 3배이며 문자 안 신호 사이는 1단위, 문자 사이는 3단위, 단어 사이는 7단위를 둡니다. 화면 표기에서 SOS는 ... --- ... 입니다.	A dot (.) is a short signal, and a dash (-) lasts three dots. The gap within a letter is one dot-length; between letters it is three, and between words it is seven. SOS is displayed as ... --- ... .
+영문 알파벳, 숫자, 마침표·쉼표·물음표·작은따옴표·슬래시·괄호·콜론·등호·더하기·하이픈·따옴표·골뱅이를 지원합니다. 한글은 영문으로 바꿔 입력하세요. 지원하지 않는 문자는 임의로 지우지 않고 알려줍니다.	Supports A–Z, digits, periods, commas, question marks, apostrophes, slashes, parentheses, colons, equals signs, plus signs, hyphens, quotation marks, and @. Use English text instead of Korean. Unsupported characters are reported rather than silently removed.
+하루도구는 일상에서 잠깐 필요한 계산, 시간 측정, 사진 편집, 무작위 선택, 텍스트 정리를 한곳에서 제공하는 무료 웹 도구 모음입니다. 계정 없이 사용할 수 있고 즐겨찾기는 현재 기기에 저장됩니다.	Haru Tools brings everyday calculators, timers, image editors, random pickers, and text utilities together in one free website. The tools need no account, and favorites are stored on your current device.
+이 계산기는 24K를 순금으로 보고 18K는 18/24, 14K는 14/24의 금 함량 비율을 적용합니다. 실제 제품의 매입 가격에는 감정, 정련 비용과 업체 기준이 반영되므로 이 결과와 다릅니다.	This calculator treats 24K as pure gold and applies gold-content fractions of 18/24 for 18K and 14/24 for 14K. Actual purchase offers can differ because of appraisal, refining costs, and the buyer’s pricing policy.
+즐겨찾기와 최근 사용 기록은 브라우저 로컬 저장소에 보관합니다. 오프라인 사용을 위해 페이지 파일이 캐시될 수 있습니다. 아래 버튼 또는 브라우저 사이트 데이터 삭제 기능으로 삭제할 수 있습니다.	Favorites and recently used tools are saved in browser storage. Page files may be cached for offline use. Clear records with the button below, or delete all site data through your browser settings.
+월초 적립은 새로 넣은 금액도 그 달부터 수익 계산에 포함하고, 월말 적립은 그 달 수익을 계산한 다음 적립금을 더합니다. 같은 조건에서 양의 수익률이라면 월초 적립의 결과가 더 큽니다.	Start-of-month deposits earn returns during that month. End-of-month deposits are added after the month’s return is calculated. With a positive return and otherwise identical inputs, depositing at the start produces a higher final value.
+각 도구에 계산 방식과 제한사항을 함께 안내합니다. 사진과 입력 문장은 브라우저 안에서 처리합니다. 계산 결과가 계약, 제출 또는 구매에 중요한 경우 원래 기준과 다시 확인하세요.	Each tool explains its method and limitations. Images and text are processed in your browser. If a result matters for a contract, submission, or purchase, verify it against the original requirements.
+등락률은 UTC 0시를 기준으로 한 전일 종가 대비 값입니다. 거래대금은 직전 24시간 누적 원화 거래대금이므로 두 지표의 기준 구간이 다릅니다.	Daily change is measured against the previous close at midnight UTC. Volume is the total KRW traded over the preceding 24 hours, so the two indicators use different reference periods.
+Safari에서 이 사이트를 열고 공유 버튼을 누른 다음 ‘홈 화면에 추가’를 선택하세요. 메뉴 위치는 운영체제 버전에 따라 다를 수 있습니다.	Open this site in Safari, tap Share, and choose Add to Home Screen. Menu placement may vary by operating-system version.
+사용할 권한이 있는 자료만 처리하세요. 사진 변환 시 품질, 투명도, 애니메이션 또는 메타데이터가 바뀔 수 있습니다. 원본은 따로 보관하세요.	Only process material you have permission to use. Image conversion may change quality, transparency, animation, or metadata. Keep a separate copy of the original.
+은행의 현찰 환전과 송금에는 매입·매도 차이와 수수료가 반영됩니다. 이 도구는 여행 예산이나 통화 간 대략적인 가치 비교에 사용하세요.	Bank cash exchange and transfers include spreads and fees. Use this converter for travel budgeting or approximate comparisons between currencies.
+복리계산기, 달러 환율, 금·코인 시세, 타이머, 사진 편집, 모스부호까지. 일상에 필요한 57개 무료 도구를 한곳에서 이용하세요.	Compound growth, currency conversion, gold and crypto prices, timers, image editing, and Morse code. Find 56 free everyday tools in one place.
+Chrome 메뉴에서 ‘홈 화면에 추가’ 또는 ‘앱 설치’를 선택하세요. 설치 버튼이 표시되면 아래 버튼으로 진행할 수도 있습니다.	In Chrome’s menu, choose Add to Home screen or Install app. If installation is available, you can also use the button below.
+외부 사이트를 방문하면 해당 사이트의 개인정보 정책이 적용됩니다. 처리 방식이 바뀌면 이 안내도 업데이트합니다.	External websites have their own privacy policies. We will update this notice if our processing practices change.
+이 도구를 실행하려면 브라우저에서 자바스크립트를 켜 주세요. 사용법은 아래에서 확인할 수 있습니다.	Enable JavaScript in your browser to use this tool. Instructions are available below.
+기능은 개선 과정에서 변경될 수 있으며 브라우저와 기기에 따라 지원 범위가 다를 수 있습니다.	Features may change as the service improves. Availability may differ by browser and device.
+Android: Chrome 메뉴 → 앱 설치 또는 홈 화면에 추가	Android: Chrome menu → Install app or Add to Home screen
+iPhone: Safari의 공유 메뉴 → 홈 화면에 추가	iPhone: Safari Share menu → Add to Home Screen
+설치 메뉴가 보이지 않으면 기본 브라우저에서 열어 주세요.	If the install option is missing, open this page in your regular browser.
+하루도구 | 무료 복리계산기·환율·타이머·사진 편집	Haru Tools | Free calculators, currency converter, timers & image tools
+검색 결과가 없어요. 다른 단어로 찾아보세요.	No matching tools. Try a different search.
+코인 가격은 어디를 기준으로 하나요?	Which exchange sets these prices?
+홈 화면에 하루도구를 추가해 보세요.	Add Haru Tools to your home screen.
+하루도구 이용에 필요한 안내입니다.	Useful information about Haru Tools.
+일상의 작은 일을, 조금 더 쉽게.	Make everyday tasks a little easier.
+필요할 때, 앱처럼 꺼내 쓰세요.	Your everyday tools, one tap away.
+업데이트: 2026년 10월 1일	Updated: October 1, 2026
+월초 적립과 월말 적립의 차이	Start-of-month vs. end-of-month deposits
+전일 대비와 24시간 거래대금	Daily change and 24-hour volume
+하루에 필요한 도구, 한곳에.	Your everyday tools, in one place.
+24K·18K·14K의 차이	What do 24K, 18K, and 14K mean?
+복리는 어떻게 계산하나요?	How is compound growth calculated?
+은행 환율과 왜 다른가요?	Why do these rates differ from banks?
+금 한 돈은 몇 g인가요?	How many grams are in one don?
+ITU 국제 모스부호 권고	ITU International Morse code recommendation
+즐겨찾기·최근 기록 삭제	Clear favorites and recent history
+다른 도구도 필요하세요?	More useful tools
+작은 일들을 더 간단하게	Small tasks, made simpler
+어떤 문자를 지원하나요?	Which characters are supported?
+홈 화면에서 바로 만나요	Keep your tools on your home screen
+설치 안내 / 앱 설치	Installation help / Install app
+가입 없이 바로 쓰는	Ready to use, no sign-up.
+인터넷 없이 사용하기	Using tools offline
+내가 자주 쓰는 도구	My favorite tools
+기기에 저장되는 정보	Information stored on your device
+일상의 작은 도구들.	Small tools for everyday life.
+매일 쓰기 좋은 도구	Tools for everyday life
+하루 단위 갱신	Updated daily
+모스부호 읽는 방법	How to read Morse code
+가볍게, 간편하게.	Simple and lightweight.
+57개의 작은 도움	55 handy tools
+현재가 API 안내	Price API documentation
+나의 작은 도구함	YOUR EVERYDAY TOOLKIT
+시세 서비스 연결	Connections to price providers
+외부 링크와 변경	External links and changes
+환율 계산 방법	How currency conversion works
+홈 화면에 추가	Add to home screen
+금값 출처:	Gold price source:
+사진과 콘텐츠	Images and content
+개인정보 안내	Privacy
+하루도구 소개	About Haru Tools
+앱으로 쓰기	Install app
+도구의 기준	Methods and limitations
+서비스 이용	Using the service
+서비스 변경	Service changes
+입력한 자료	Your inputs
+서비스 소개	About
+전체 도구	All tools
+이용 안내	Terms of use
+알아두세요	Good to know
+앱 설치	Install
+알겠어요	Got it
+광고	Advertisement
+닫기	Close
+도구 검색	Search tools
+어떤 도구가 필요하세요?	What do you need a hand with?
+하루도구	Haru Tools
+하루	Haru
+하	H
+무료 생활 도구 모음 하루도구의 서비스 목적과 계산 기준, 이용 방법을 알아보세요.	Learn about Haru Tools, our free everyday utilities, calculation methods, and how to use them.
+하루도구의 기기 내 처리, 즐겨찾기 저장, 외부 시세 제공자 연결 및 개인정보 처리 안내입니다.	How Haru Tools handles on-device processing, favorites, connections to price providers, and privacy.
+하루도구 계산 결과와 사진 편집, 타이머 및 시세 정보 이용 시 확인할 사항을 안내합니다.	Important information about using Haru Tools calculators, image editors, timers, and market prices.
+아이폰 Safari와 안드로이드 Chrome에서 하루도구를 홈 화면에 추가하고 앱처럼 사용하는 방법입니다.	How to add Haru Tools to your home screen in iPhone Safari or Android Chrome and use it like an app.
+기준:	Standard:
+Google AdSense 사이트 확인 및 광고 제공을 위한 스크립트를 사용합니다. 광고 게재 여부는 Google의 사이트 승인 및 광고 설정에 따라 달라집니다. Google 및 광고 파트너는 광고 제공·측정을 위해 쿠키와 IP 주소 등 정보를 처리할 수 있습니다. 자세한 내용과 광고 개인 최적화 설정은 Google 개인정보처리방침 및 광고 설정에서 확인할 수 있습니다.	We use the Google AdSense script for site verification and advertising. Ad display depends on Google site approval and advertising settings. Google and its advertising partners may process cookies, IP addresses, and other information to deliver and measure ads. See Google privacy information and ad settings for details and personalization controls.
+Google 광고 및 개인정보 안내	Google advertising and privacy information
+Google 광고 설정	Google ad settings
+
+입력 예시와 결과 해석	Worked example and interpretation
+결과를 사용할 때 확인할 점	Before using the result
+DailyKit과 하루도구	DailyKit and Haru Tools
+DailyKit(dailykit.site)은 하루도구의 공식 도메인입니다. 한국어에서는 하루도구, 영어에서는 Haru Tools라는 이름으로 같은 57개 도구를 제공합니다.	DailyKit (dailykit.site) is the official domain for Haru Tools. The same 57 tools are available in Korean as 하루도구 and in English as Haru Tools.
+설명과 계산 결과를 읽는 방법	How to read the guides and results
+각 페이지는 도구 실행, 사용법, 입력 예시, 결과 해석과 제한사항 순으로 구성합니다. 예시의 금액과 시세는 계산을 설명하기 위한 가정이며 현재 가격이나 수익 전망이 아닙니다. 외부 시세는 제공자와 조회 시각을 확인할 수 있도록 표시합니다.	Each tool page includes the working tool, instructions, an example, interpretation and limitations. Example amounts and quotes are assumptions used to explain calculations, not current prices or return forecasts. External quotes identify their provider and retrieval time.
+오류를 확인하는 방법	Checking an unexpected result
+예상과 다른 결과가 나오면 단위, 날짜 기준, 포함 여부, 적립·상환 시점을 먼저 확인하세요. 비교할 때는 같은 조건을 사용해야 합니다. 설명과 결과가 일치하지 않으면 해당 도구의 주소, 입력 조건, 예상 결과와 실제 결과를 기록해 두세요. 비밀번호나 비공개 사진은 기록에 포함하지 마세요.	For unexpected results, check units, reference dates, inclusion rules and deposit or repayment timing. Compare identical conditions. If the explanation and result disagree, record the tool URL, inputs, expected result and actual result. Do not include passwords or private photos.
+광고와 편집 기준	Advertising and editorial standards
+광고는 무료 운영을 지원할 수 있지만 도구의 계산 기준이나 무작위 결과를 바꾸지 않습니다. 안내·설치·약관·개인정보 페이지에는 광고 스크립트를 넣지 않습니다. 이미지와 텍스트 작업은 기기 안에서 처리하며, 외부 시세와 광고 서비스의 정보 처리는 개인정보 안내에 별도로 공개합니다.	Advertising may support free operation but does not change calculation rules or random results. Advertising scripts are omitted from the about, installation, terms and privacy pages. Image and text tasks run on your device; external quote and advertising data processing are disclosed in the privacy information.
+
+번호 범위 기준: 	Number ranges: 
+동행복권 로또 소개	Official Korean Lotto guide
+Powerball 공식 안내	Official Powerball guide
+달력 엔진: 	Calendar engine: 
+MIT 라이선스	MIT license
+
+차수별 정산 예시	Round-by-round settlement example
+한국 원화(KRW) 정수 금액을 정산하는 도구입니다. 식사 30,000원은 세 명, 카페 20,000원은 두 명이 참석했다면 다음처럼 계산합니다.	This tool splits whole-number Korean won (KRW) amounts. Suppose three people attend a 30,000 KRW meal and only two attend a 20,000 KRW cafe round.
+참가자	Participant
+식사 부담	Meal share
+카페 부담	Cafe share
+최종 부담	Total share
+계산 방식과 반올림	Calculation and remainder allocation
+각 차수의 금액을 참석자 수로 나눈 몫을 먼저 배분합니다. 남은 1원씩은 명단 앞쪽 참석자에게 하나씩 더해 전체 금액을 맞춥니다. 예를 들어 10,000원을 세 명이 나누면 명단 순서대로 3,334원, 3,333원, 3,333원입니다.	For each round, divide the amount by the number of attendees and allocate the whole-number quotient. Assign each remaining 1 KRW to attendees in list order. A 10,000 KRW round shared by three people becomes 3,334, 3,333 and 3,333 KRW in list order.
+참석자가 달라질 때 입력하는 방법	How to enter different attendees
+명단을 적용한 뒤 차수 추가를 누르고 해당 차수에 참석하지 않은 사람의 체크를 해제하세요. 모든 참가자를 남겨두면 불참자에게도 금액이 배분됩니다. 명단 자체를 변경하고 다시 적용하면 기존 차수는 초기화되므로 먼저 기록을 보관하세요.	Apply the participant list, add a round, then uncheck anyone absent from that round. Leaving everyone checked charges people who did not attend. Reapplying an edited participant list resets all rounds, so keep any needed results before changing the list.
+이 결과로 알 수 없는 것	What the result does not calculate
+결과는 각자의 부담액입니다. 누가 먼저 결제했는지 입력하지 않으므로 누구에게 얼마를 송금할지는 계산하지 않습니다. 팁·세금·할인은 차수 금액에 직접 포함하세요. 현재는 원화 단위이며 외화 환산은 하지 않습니다.	The result is each person’s cost share. The tool does not record who paid up front, so it does not calculate transfers between participants. Include tips, taxes and discounts in the round amount yourself. Amounts are in KRW; no currency conversion is performed.
+
+업비트 원화(KRW)와 바이낸스 현물 USDT 마켓을 탭으로 전환합니다. 한국에서는 업비트, 그 외 국가에서는 바이낸스가 기본입니다. USDT는 미국 달러 현금과 다릅니다. 비트코인 BTC, 이더리움 ETH, 리플 XRP, 솔라나 SOL, 도지코인 DOGE를 한 화면에서 비교할 수 있습니다. 거래소 간 가격 차이와 거래 수수료는 반영하지 않습니다.	Switch between Upbit KRW and Binance spot USDT tabs. Korea defaults to Upbit; other countries default to Binance. USDT is not USD cash. Compare Bitcoin (BTC), Ethereum (ETH), XRP, Solana (SOL), and Dogecoin (DOGE). Exchange price differences and trading fees are not included.
+
+일반 도구에 입력한 사진, 문장, 계산 값은 브라우저 안에서 처리하며 하루도구 서버로 전송하지 않습니다. 미니게임 전체 순위표의 전송 항목은 아래에서 별도로 안내합니다.	Photos, text and calculation inputs in ordinary tools are processed in your browser and are not sent to a Daily Kit server. Data sent for global mini-game rankings is described separately below.
+미니게임 전체 순위표	Global mini-game rankings
+전체 순위에 참여하면 닉네임, 게임 기록과 검증용 플레이 정보가 Supabase로 전송됩니다. 서버에는 기기 식별값의 해시, 닉네임, 완료 스테이지별 최고 점수·별, 순위 검증 세션을 저장합니다. 닉네임과 점수·완료 수·별은 다른 이용자에게 공개됩니다. 가입 없이 기기별로 구분하며, 브라우저 데이터를 지우면 내 기록 연결이 사라지지만 공개 기록이 서버에서 자동 삭제되지는 않습니다. 공개 기록 삭제 문의는 문의·오류 신고 페이지를 이용하세요.	When you enter global rankings, your nickname, game results and replay verification information are sent to Supabase. The server stores a hashed device identifier, nickname, best score and stars per completed level, and verification sessions. Nicknames, scores, completed-level counts and stars are public. Rankings distinguish devices without accounts. Clearing browser data removes your link to the record but does not automatically delete public server records. Use Contact & report issues to request record deletion.

@@ -1,0 +1,1 @@
+{"id": "/sudoku/", "name": "Tool Pal Sudoku · Daily Kit", "short_name": "Sudoku", "lang": "en", "start_url": "/en/sudoku/", "scope": "/", "display": "standalone", "background_color": "#edf0e3", "theme_color": "#597c69", "icons": [{"src": "/icon-toolbox-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "/icon-toolbox-512.png", "sizes": "512x512", "type": "image/png"}]}

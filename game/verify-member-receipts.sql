@@ -1,0 +1,22 @@
+begin;
+insert into public.dk_puzzle_sessions(id,player,token_hash,seed,level,name) values('83000000-0000-4000-8000-000000000001',repeat('f',64),repeat('a',64),123,1,'Receipt QA');
+insert into public.dk_sudoku_sessions(id,player,token_hash,level,name,created_at) values('83000000-0000-4000-8000-000000000002',repeat('f',64),repeat('a',64),1,'Receipt QA',now()-interval '6 seconds');
+insert into public.dk_apple_sessions(id,player,token_hash,seed,name,character) values('83000000-0000-4000-8000-000000000003',repeat('f',64),repeat('a',64),123,'Receipt QA','timer');
+insert into public.dk_apple_stage_sessions(id,player,token_hash,seed,name,character) values('83000000-0000-4000-8000-000000000004',repeat('f',64),repeat('a',64),123,'Receipt QA','timer');
+insert into public.dk_game_sessions(id,player,token_hash,seed,name,used) values('83000000-0000-4000-8000-000000000005',repeat('f',64),repeat('a',64),'receipt-qa','Receipt QA',true);
+set local role service_role;
+select public.dk_puzzle_finish('83000000-0000-4000-8000-000000000001',repeat('f',64),repeat('a',64),123,3);
+select public.dk_sudoku_finish('83000000-0000-4000-8000-000000000002',repeat('f',64),repeat('a',64));
+select public.dk_apple_finish('83000000-0000-4000-8000-000000000003',repeat('f',64),repeat('a',64),20,10000);
+select public.dk_apple_stage_finish('83000000-0000-4000-8000-000000000004',repeat('f',64),repeat('a',64),300,10000,3);
+select public.dk_gp_record_challenge('83000000-0000-4000-8000-000000000005',repeat('f',64),repeat('a',64),1234,4);
+do $$begin
+ assert (select (result->>'score')::int=123 and (result->>'stars')::int=3 from private.dk_gp_receipts where session_id='83000000-0000-4000-8000-000000000001'),'puzzle snapshot';
+ assert (select (result->>'duration')::int=6000 from private.dk_gp_receipts where session_id='83000000-0000-4000-8000-000000000002'),'sudoku exact time';
+ assert (select (result->>'score')::int=20 from private.dk_gp_receipts where session_id='83000000-0000-4000-8000-000000000003'),'apple snapshot';
+ assert (select (result->>'completed')::int=3 from private.dk_gp_receipts where session_id='83000000-0000-4000-8000-000000000004'),'apple stages snapshot';
+ assert (select (result->>'rounds')::int=4 and (result->>'score')::int=1234 from private.dk_gp_receipts where session_id='83000000-0000-4000-8000-000000000005'),'challenge snapshot';
+ assert not has_function_privilege('authenticated','public.dk_puzzle_finish(uuid,text,text,integer,integer)','execute'),'clients cannot mint snapshots';
+end$$;
+rollback;
+select 'PASS exact authoritative finish snapshots for all five modes and no client finish privilege; fixtures rolled back' result;

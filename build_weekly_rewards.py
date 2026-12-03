@@ -1,0 +1,20 @@
+from pathlib import Path
+import re
+P=Path(__file__).resolve().parent/'dist'
+for p in P.rglob('index.html'):
+ s=p.read_text()
+ if '/member.js' not in s:continue
+ en='<html lang="en"' in s;T=lambda a,b:b if en else a;pre='/en' if en else ''
+ if '/member-weekly.js' not in s:s=s.replace('<script src="/member.js"','<script src="/member-weekly.js" defer></script><script src="/member.js"',1)
+ if p.parent.name in ['account','rankings'] and 'id="memberWeekly"' not in s:
+  card=f'''<section id="memberWeekly" class="member-card weekly-league"><div class="daily-heading"><div><span class="member-eyebrow">WEEKLY LEAGUE</span><h2>{T('이번 주 도전, 다음 주 보상','This week’s challenge, next week’s reward')}</h2></div><a href="{pre}/rankings/?period=week">{T('주간 순위 보기 →','Weekly rankings →')}</a></div><p id="weeklyDates" class="member-small"></p><p class="member-small">{T('게임별 온라인 검증 완료 3회부터 보상 대상이에요. 퍼즐·스도쿠는 서로 다른 단계로 참여해 주세요.','Qualify with 3 verified online completions per game. Puzzle and Sudoku require 3 different levels.')}</p><div id="weeklyGrid" class="weekly-grid"></div><p id="weeklyStatus" class="member-status" role="status"></p><div class="member-actions"><a id="weeklyGuest" class="member-secondary" href="{pre}/account/#memberAuth">{T('로그인하고 주간 리그 참여','Sign in for the weekly league')}</a><a id="weeklyJoin" class="member-text" href="{pre}/account/#memberLeague" hidden>{T('회원 순위표 참여 설정','Join the member leaderboard')}</a><button id="weeklyRefresh" class="member-text" type="button" hidden>{T('보상 확인','Refresh rewards')}</button></div><details class="mission-help"><summary>{T('보상과 정산 기준','Rewards and settlement')}</summary><p>{T('게임별 1위 100 GP · 2위 60 GP · 3위 40 GP · 4~10위 20 GP · 그 외 참여 조건 충족 시 10 GP. 동률은 같은 순위·같은 보상입니다. 한국 시간 월요일 0시 마감 후 지난주 결과를 한 번 확정하며, 다음 월요일 0시 전까지 직접 수령합니다. 마감 전 연결된 기기와 정산 시 회원 순위표 참여 계정이 대상입니다. 무료 연습·보유 아이템 사용·가져온 과거 저장본·친구 도전은 참여 횟수에서 제외됩니다. 첫 정산은 2026년 11월 2일입니다.','Per game: 1st 100 GP · 2nd 60 GP · 3rd 40 GP · 4th–10th 20 GP · other qualified players 10 GP. Ties share rank and reward. Last week’s results are frozen once after Monday 00:00, Korea time; claim before the following Monday 00:00. Devices must be linked before closing, and the account must be opted in when settled. Free practice, inventory-assisted runs, imported saves and friend challenges do not qualify. First settlement: 2 November 2026.')}</p></details></section>'''
+  if p.parent.name=='account':s=s.replace('<section id="memberLeague"',card+'<section id="memberLeague"',1)
+  else:s=s.replace('</main>',card+'</main>',1)
+ if p in [P/'index.html',P/'en/index.html'] and 'id="arcadeExtraLinks"' not in s:
+  links='<div id="arcadeExtraLinks" class="arcade-extra-links"><a href="'+pre+'/friends/">'+T('친구와 같은 퍼즐로 도전 ↗','Challenge a friend ↗')+'</a><a href="'+pre+'/account/#memberWeekly">'+T('이번 주 리그 보상 ↗','Weekly league rewards ↗')+'</a></div>'
+  start=s.index('id="gameHub"');end=s.index('</section>',start)+len('</section>');s=s[:end]+links+s[end:]
+ if p.parent.name in ['privacy','terms'] and 'id="weeklyRules"' not in s:
+  s=s.replace('</main>','<section id="weeklyRules"><h2>'+T('주간 리그 보상과 친구 도전','Weekly rewards and friend challenges')+'</h2><p>'+T('주간 리그는 월요일 0시(한국 시간)에 마감하며, 검증 기록과 회원 참여 설정에 따라 지난주 순위·보상을 한 번 확정합니다. 보상은 다음 월요일 0시 전에 본인이 수령해야 하며 현금 가치가 없는 GP입니다. 정산 결과와 지급 내역은 계정에 보관하고 탈퇴 시 삭제합니다. 친구 퍼즐 도전은 별도 무료 연습으로 7일간 진행하며, 링크를 아는 사람에게 참여 별명과 클리어 기록이 공개됩니다. 친구 도전은 일반 게임 순위·GP·하트·일반 스테이지 진행에 영향을 주지 않습니다.','Weekly leagues close at Monday 00:00, Korea time. Verified scores and membership participation determine the previous week’s fixed rank and reward. Claim before the next Monday 00:00; GP has no cash value. Your private settlement and payment history is deleted with your account. Friend puzzles are separate free challenges open for 7 days; anyone with a link can see participant nicknames and completed scores. Friend challenges do not affect normal rankings, GP, hearts or normal-stage progress.')+'</p></section></main>')
+ p.write_text(s)
+p=P/'sw.js';s=re.sub(r'haru-v\d+','haru-v98',p.read_text());p.write_text(s)
+print('Weekly rewards added to account and rankings (KO/EN)')

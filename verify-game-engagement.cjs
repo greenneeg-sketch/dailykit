@@ -1,0 +1,12 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),E=require('./dist/game-engagement.js');
+const s=E.fresh(),day='2026-10-16',q=E.daily(day);assert.equal(q.length,3);assert.equal(new Set(q.map(q=>q.id)).size,3);assert.deepEqual(q,E.daily(day));
+for(let n=0;n<5;n++){const r={id:'r'+n,day,score:6000,details:['time','cut','color','coins','memory'].map(type=>({type,base:900}))};const a=E.award(s,r);assert.ok(a.xp>0);const before=JSON.stringify(s);assert.equal(E.award(s,r).xp,0);assert.equal(JSON.stringify(s),before)}
+for(const quest of q){assert.ok(E.progress(s,day,quest)>=quest.target);assert.deepEqual(E.claim(s,day,quest.id),{stars:2,xp:20});assert.deepEqual(E.claim(s,day,quest.id),{stars:0,xp:0})}
+assert.equal(E.dayState(s,'2026-10-17').runs,0);assert.equal(E.progress(s,'2026-10-17',{kind:'score'}),0);assert.equal(s.days[day].claims.length,3);assert.ok(s.xp.clock>=120);assert.equal(E.stage(119),1);assert.equal(E.stage(120),2);assert.equal(E.stage(359),2);assert.equal(E.stage(360),3);
+const board={me:{score:1000},top:[{name:'Top',score:3000,mine:false},{name:'Self',score:1000,mine:true}],nearby:[{name:'Next',score:1200,mine:false},{name:'Lower',score:900,mine:false}]};assert.equal(E.rival(board).name,'Next');assert.equal(E.rival(board).gap,201);assert.equal(E.rival({me:{score:9999},top:board.top}),null);assert.equal(E.rival({top:[]}),null);
+const normalized=E.normalize({...s,selected:'bad',decor:[0,1,9],enabled:[1,2]});assert.equal(normalized.selected,'clock');assert.deepEqual(normalized.decor,[0,1]);assert.deepEqual(normalized.enabled,[1]);
+for(const prefix of ['','en/']){const h=fs.readFileSync('dist/'+prefix+'play/index.html','utf8');assert.ok(h.indexOf('/game-engagement.js')<h.indexOf('/game.js'));assert.ok(h.includes('id="engagementLobby"'))}
+assert.ok(fs.readFileSync('dist/sw.js','utf8').includes('/game-engagement.js'));
+console.log('PASS: daily quests/progress, single claims, duplicate-run safety, day rollover, growth stages, nearest real rival, saved decor and bilingual/offline loading');
+// Character filenames and the URL prefix must migrate together (broken-image regression).
+const gameSource=fs.readFileSync('dist/game.js','utf8');assert.ok(!/\/pixel-mascots\/(?!v2\/)/.test(gameSource));for(const asset of new Set([...gameSource.matchAll(/'([\w-]+\.svg)'/g)].map(m=>m[1])))assert.ok(fs.existsSync('dist/pixel-mascots/v2/'+asset),asset);console.log('PASS: dynamic companion/room/collection image paths point to existing game sprites');

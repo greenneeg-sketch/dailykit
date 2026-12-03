@@ -1,0 +1,10 @@
+/* Feedback does not move hit targets, draggable banners, or room objects. */
+a[href],button,summary,[role=button]{-webkit-tap-highlight-color:rgba(66,126,109,.22)}
+.ui-pressed{filter:brightness(.84)!important;outline:2px solid #8bae91!important;outline-offset:2px}
+.ui-tapped{animation:ui-tap-ring .4s ease-out}.ui-opening{outline:3px solid #83a884!important;outline-offset:3px;filter:brightness(.88)}
+@keyframes ui-tap-ring{0%{box-shadow:0 0 0 0 #779d7b99}100%{box-shadow:0 0 0 8px #779d7b00}}
+.ui-nav-progress{position:fixed;top:0;left:0;right:0;height:4px;background:#8cae8c55;z-index:2147483646;pointer-events:none;overflow:hidden}.ui-nav-progress:after{content:'';position:absolute;inset:0 auto 0 0;width:35%;background:#426b52;box-shadow:0 0 10px #d6f4a8;animation:ui-loading 1.1s ease-in-out infinite}
+@keyframes ui-loading{from{transform:translateX(-110%)}to{transform:translateX(390%)}}
+.ui-nav-status{position:fixed;left:50%;bottom:max(24px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:2147483646;max-width:min(90vw,440px);width:max-content;box-sizing:border-box;padding:12px 18px;border-radius:12px;border:1px solid #9eb599;background:#20392ef2;color:#fffdf2;font:600 14px/1.5 system-ui,-apple-system,sans-serif;box-shadow:0 6px 24px #0003;pointer-events:none;text-align:center;overflow-wrap:anywhere}
+.ui-nav-progress[hidden],.ui-nav-status[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){.ui-tapped{animation:none;outline:2px solid #83a884;outline-offset:2px}.ui-nav-progress:after{animation:none;width:100%;opacity:.8}}

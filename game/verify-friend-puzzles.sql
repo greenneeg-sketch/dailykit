@@ -1,0 +1,25 @@
+begin;
+set local role service_role;
+do $$declare c jsonb;a jsonb;b jsonb;r jsonb;id uuid;again uuid;i int;begin
+ assert not has_function_privilege('anon','public.dk_friend(text,text,uuid,text,text,int,bigint,int,int,int)','execute'),'no anonymous raw database access';
+ assert not has_function_privilege('authenticated','public.dk_friend(text,text,uuid,text,text,int,bigint,int,int,int)','execute'),'no client supplied verified score';
+ c:=public.dk_friend('create',repeat('a',64),p_name=>'친구도전',p_level=>3,p_seed=>123);id:=(c->>'id')::uuid;
+ a:=public.dk_friend('start',repeat('a',64),id,repeat('1',64),'Host');b:=public.dk_friend('start',repeat('b',64),id,repeat('2',64),'Friend');
+ assert a->>'seed'=b->>'seed' and a->>'level'=b->>'level','both devices use identical board';
+ begin perform public.dk_friend('session',repeat('b',64),(a->>'id')::uuid,repeat('1',64));raise exception 'other player accepted';exception when raise_exception then if sqlerrm='other player accepted' then raise;end if;end;
+ r:=public.dk_friend('finish',repeat('a',64),(a->>'id')::uuid,repeat('1',64),p_score=>500,p_stars=>2,p_moves=>12);
+ r:=public.dk_friend('finish',repeat('a',64),(a->>'id')::uuid,repeat('1',64),p_score=>900,p_stars=>3,p_moves=>1);assert (r->>'already')::bool,'finish retry is idempotent';
+ perform public.dk_friend('finish',repeat('b',64),(b->>'id')::uuid,repeat('2',64),p_score=>600,p_stars=>3,p_moves=>10);
+ r:=public.dk_friend('board',repeat('a',64),id);assert (r#>>'{me,rank}')::int=2 and (r#>>'{me,score}')::int=500,'link rank and immutable consumed session';
+ assert r::text not like '%token_hash%' and r::text not like '%player%' and r::text not like '%created_at%','no private device/run details';
+ a:=public.dk_friend('start',repeat('a',64),id,repeat('3',64),'Host');perform public.dk_friend('finish',repeat('a',64),(a->>'id')::uuid,repeat('3',64),p_score=>400,p_stars=>3,p_moves=>1);
+ r:=public.dk_friend('board',repeat('a',64),id);assert (r#>>'{me,score}')::int=500,'lower repeated result does not overwrite best';
+ for i in 1..4 loop perform public.dk_friend('create',repeat('a',64),p_name=>'Host',p_level=>1,p_seed=>i);end loop;
+ begin perform public.dk_friend('create',repeat('a',64),p_name=>'Host',p_level=>1,p_seed=>1);raise exception 'sixth challenge allowed';exception when raise_exception then if sqlerrm='sixth challenge allowed' then raise;end if;end;
+ update private.dk_friend_puzzles set expires_at=now()-interval '1 second' where private.dk_friend_puzzles.id=(c->>'id')::uuid;
+ begin perform public.dk_friend('start',repeat('b',64),id,repeat('4',64),'Friend');raise exception 'expired challenge accepted';exception when raise_exception then if sqlerrm='expired challenge accepted' then raise;end if;end;
+ r:=public.dk_friend('board',repeat('a',64),id);assert (r->>'closed')::bool and (r->>'total')::int=2,'closed board remains readable';
+end $$;
+reset role;
+rollback;
+select 'PASS shared seed, Korean name, service-only score writes, device binding, best-score upsert, idempotence, link privacy, expiry and creation limit; rolled back' result;

@@ -1,0 +1,3 @@
+KO=('market-dashboard','시장 한눈에','금융·시세','','세계 증시·선물·환율·금리와 국내 수급을 한곳에서 확인하세요.','탭에서 해외 시세, 국내 증시, 수급·심리를 선택하세요. 즐겨찾기와 금리차 계산도 사용할 수 있습니다.','위젯의 지연·장 상태와 기준 시각을 확인하세요. 국내 수급은 공식 조회로 연결하며 이 페이지에서 실시간 숫자를 제공하지 않습니다.')
+EN=('market-dashboard','Market overview','Money & markets','','Global indices, futures, forex, rates and Korean market-flow sources.','Choose global quotes, Korean markets or flows & sentiment. Pin sources and calculate the yield spread.','Check each provider’s delay, session and timestamp. Korean flow statistics open official sources; this page does not display live flow figures.')
+PAIRS={KO[i]:EN[i] for i in [1,2,4,5,6]}

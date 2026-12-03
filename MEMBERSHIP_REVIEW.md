@@ -1,0 +1,17 @@
+# Optional membership foundation — 2026-10-28
+
+Web/PWA only. Google OAuth and email/password login, email confirmation and recovery, required unique nickname, optional bio and six character avatars; GP wallet is server-owned and starts at zero. Attendance, GP rewards, hearts and account-wide verified rankings are intentionally not activated in this foundation release.
+
+Account pages: /account/ and /en/account/ (noindex, excluded from service-worker navigation caching). Navigation links are injected by build_membership.py, also called by build.py. Supabase SDK 2.118.0 is bundled locally with pinned dependencies and lockfile; only the publishable key is shipped. No Google client secret or Supabase service-role key is embedded.
+
+Supabase project ndyiuefcvhnqnfdziacv reports Google and email enabled. New private tables dk_member_profiles, dk_member_wallets and dk_member_saves have owner-only RLS. GP insert/update privileges are withheld; the save RPC uses SECURITY INVOKER with revision comparison. No previous game tables, functions, ranking rules or guest access have been changed.
+
+Cloud saving is opt-in. Choose device-to-account or restore account-to-device. Completed progress, local records and puzzle inventory are copied; active games, device proof keys, authentication/session tokens, pending verified submissions, utility inputs and uploaded files are excluded. Cloud restore replaces local progress after confirmation. A guest snapshot is retained locally and restored on explicit logout. Concurrent remote updates stop autosaving and request an explicit save direction; saves do not merge or become official leaderboard records. No forced login or hearts.
+
+Edge function dailykit-member validates the bearer with Auth getUser, accepts no user ID, revokes the current user's global sessions then deletes only that user. The UI requires DELETE confirmation. FK cascades remove profile/wallet/cloud saves. Existing guest/device leaderboard records remain separate and deletion uses the existing contact flow.
+
+Validation: bounded snapshot/secret exclusion tests; profile/onboarding/save/auto-save/conflict/logout UI harness; real SQL owner isolation, protected GP and revision conflict assertions; real disposable email account sign-in via Auth API; forged GP write denied; anonymous deletion rejected; authenticated own-account deletion returned 200. Disposable Auth account removed. Real Google consent and email delivery require owner testing; the code generates PKCE OAuth URLs but no user credentials were requested or used.
+
+Deployment setup still to verify with owner: Supabase Authentication URL Configuration Site URL=https://dailykit.site and Redirect URLs=https://dailykit.site/account/ and https://dailykit.site/en/account/ (including recovery query matching if necessary). Default email service delivery/rate limits must be checked before public email signup promotion. Security advisor reports the existing 13 backend-only game tables without client RLS policies (intentional), and leaked password protection disabled; enable the latter when available. No new table security warnings.
+
+Browser checks: Korean and English account pages render correctly; 375px iframe (360px usable with scrollbar) has scrollWidth===clientWidth. Preview screenshot is docs/membership-20261028.jpg. The Google authorize endpoint returns a provider redirect; the ultimate post-consent return URL cannot be verified without Google consent.

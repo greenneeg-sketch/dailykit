@@ -1,0 +1,54 @@
+begin;
+insert into auth.users(id,aud,role,email) values('85000000-0000-4000-8000-000000000001','authenticated','authenticated','tools-qa1@invalid.test'),('85000000-0000-4000-8000-000000000002','authenticated','authenticated','tools-qa2@invalid.test');
+insert into auth.sessions(id,user_id,created_at,updated_at) values('85100000-0000-4000-8000-000000000001','85000000-0000-4000-8000-000000000001',now(),now()),('85100000-0000-4000-8000-000000000002','85000000-0000-4000-8000-000000000002',now(),now());
+insert into public.dk_member_profiles(user_id,nickname) values('85000000-0000-4000-8000-000000000001','ToolsQA1'),('85000000-0000-4000-8000-000000000002','ToolsQA2');
+select set_config('request.jwt.claims','{"sub":"85000000-0000-4000-8000-000000000001","role":"authenticated","session_id":"85100000-0000-4000-8000-000000000001"}',true);
+set local role authenticated;
+do $$declare r jsonb;begin
+ assert not has_table_privilege('authenticated','private.dk_tool_visits','insert'),'no client start writer';
+ assert not has_table_privilege('anon','dk_analytics.dk_visit_days','select'),'anonymous aggregates only';
+ assert not has_function_privilege('anon','public.dk_daily_tools(text,text)','execute'),'no anonymous GP';
+ r:=public.dk_daily_tools('claim','discount');assert r->>'reason'='not_started','no instant fake claim';
+ r:=public.dk_daily_tools('begin','discount');assert (r->>'wait_seconds')::int=15,'server wait enforced';
+ r:=public.dk_daily_tools('claim','discount');assert r->>'reason'='wait' and (r->>'amount')::int=0,'premature reward rejected';
+ begin perform public.dk_daily_tools('claim','not-a-tool');raise exception 'bad tool accepted';exception when raise_exception then if sqlerrm='bad tool accepted' then raise;end if;end;
+end $$;
+reset role;
+insert into private.dk_tool_visits(user_id,day,tool,started_at) select '85000000-0000-4000-8000-000000000001',(now() at time zone 'Asia/Seoul')::date,t,now()-interval '16 seconds' from unnest(array['timer','count','unit','date','age'])t;
+update private.dk_tool_visits set started_at=now()-interval '15 seconds' where user_id='85000000-0000-4000-8000-000000000001';
+set local role authenticated;
+do $$declare r jsonb;t text;begin
+ r:=public.dk_daily_tools('claim','discount');assert (r->>'amount')::int=3,'exact wait earns 3';
+ r:=public.dk_daily_tools('claim','discount');assert (r->>'amount')::int=0 and (r->>'balance')::int=3,'idempotent claim';
+ r:=public.dk_daily_tools('begin','discount');assert r->>'reason'='already','begin cannot renew reward';
+ r:=public.dk_daily_tools('claim','timer');assert (r->>'amount')::int=3,'second tool';
+ r:=public.dk_daily_tools('claim','count');assert (r->>'amount')::int=8 and (r->>'bonus')::int=5,'third tool bonus atomic';
+ foreach t in array array['unit','date'] loop r:=public.dk_daily_tools('claim',t);end loop;
+ assert (r->>'earned')::int=20 and (r->>'balance')::int=20,'daily exact cap';
+ r:=public.dk_daily_tools('claim','age');assert r->>'reason'='daily_limit' and (r->>'amount')::int=0,'sixth tool excluded';
+ assert (select sum(amount) from public.dk_gp_ledger)=20,'owner-only ledger exact total';
+end $$;
+reset role;
+select set_config('request.jwt.claims','{"sub":"85000000-0000-4000-8000-000000000002","role":"authenticated","session_id":"85100000-0000-4000-8000-000000000002"}',true);
+set local role authenticated;
+do $$begin assert (public.dk_daily_tools()->>'balance')::int=0,'account isolation';assert (public.dk_daily_tools('claim','timer')->>'reason')='not_started','cannot use another account start';assert not exists(select 1 from public.dk_gp_ledger),'ledger privacy';end $$;
+reset role;
+-- Move fixtures to yesterday to test Korea-date resets without waiting for midnight.
+update public.dk_gp_ledger set reward_day=reward_day-1,event_key=event_key||':old' where user_id='85000000-0000-4000-8000-000000000001';
+select set_config('request.jwt.claims','{"sub":"85000000-0000-4000-8000-000000000001","role":"authenticated","session_id":"85100000-0000-4000-8000-000000000001"}',true);
+set local role authenticated;
+do $$begin assert (public.dk_daily_tools()->>'count')::int=0,'new day count resets';assert (public.dk_daily_tools('claim','age')->>'amount')::int=3,'new day reward';end $$;
+reset role;
+delete from auth.sessions where id='85100000-0000-4000-8000-000000000001';
+set local role authenticated;
+do $$begin begin perform public.dk_daily_tools();raise exception 'revoked session accepted';exception when raise_exception then if sqlerrm='revoked session accepted' then raise;end if;end;end $$;
+reset role;
+set local role anon;
+do $$declare a jsonb;b jsonb;begin
+ a:=public.dk_browser_visit(repeat('a',64));b:=public.dk_browser_visit(repeat('a',64));assert a=b,'same browser same day counted once';
+ b:=public.dk_browser_visit(repeat('b',64));assert (b->>'total')::bigint=(a->>'total')::bigint+1,'second browser counted';
+ a:=public.dk_browser_visit();assert a=b,'read-only stats no phantom visits';
+ begin perform public.dk_browser_visit('bad');raise exception 'bad visitor key accepted';exception when raise_exception then if sqlerrm='bad visitor key accepted' then raise;end if;end;
+end $$;
+reset role;
+rollback;

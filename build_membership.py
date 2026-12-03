@@ -1,0 +1,95 @@
+from pathlib import Path
+import re
+P=Path(__file__).resolve().parent/'dist'
+ASSETS='<link rel="stylesheet" href="/member.css"><script src="/member-config.js" defer></script><script src="/member-sdk.js" defer></script><script src="/member-core.js" defer></script><script src="/member-rewards.js" defer></script><script src="/member.js" defer></script>'
+def tr(en,a,b):return b if en else a
+def promo(en,account=False):
+ pre='/en' if en else '';t=lambda a,b:tr(en,a,b)
+ stamps=''.join('<span class="attendance-stamp'+(' bonus' if i==7 else '')+'">'+str(i)+'</span>' for i in range(1,8))
+ return '<section id="attendance" class="attendance-promo" aria-labelledby="attendanceTitle"><div class="attendance-copy"><span class="member-eyebrow">DAILY CHECK-IN</span><h2 id="attendanceTitle">'+t('오늘도 출석하고 GP 모으기','Check in and collect GP')+'</h2><p>'+t('매일 <strong>20 GP</strong> · 7일 연속 출석하면 보너스 <strong>100 GP</strong>','<strong>20 GP</strong> daily · <strong>100 bonus GP</strong> for a 7-day streak')+'</p><small id="attendanceStreak">'+t('로그인하고 오늘부터 출석을 모아보세요.','Sign in and start your streak today.')+'</small></div><div class="attendance-rewards"><div id="attendanceSteps" class="attendance-stamps" aria-label="'+t('7일 연속 출석','7-day streak')+'">'+stamps+'</div><a id="publicCheckin" class="attendance-cta" href="'+('#memberAuth' if account else pre+'/account/#attendance')+'">'+t('출석 체크','Check in')+' <span aria-hidden="true">→</span></a></div><p id="publicAttendanceStatus" class="attendance-status" role="status"></p></section>'
+for en in [False,True]:
+ t=lambda a,b:tr(en,a,b);pre='/en' if en else ''
+ base=(P/('en/index.html' if en else 'index.html')).read_text()
+ head=base[:base.index('</head>')]
+ head=re.sub(r'<script\b[^>]*>.*?</script>','',head,flags=re.S)
+ head=head.replace('<link rel="stylesheet" href="/member.css">','')
+ head=re.sub(r'<title>.*?</title>','<title>'+t('내 계정 · 하루도구','My account · Daily Kit')+'</title>',head)
+ head=re.sub(r'<meta[^>]+(?:name="(?:description|robots|twitter:[^"]*)"|property="og:[^"]*")[^>]*>','',head)
+ head=re.sub(r'<link[^>]+rel="(?:canonical|alternate)"[^>]*>','',head)
+ head+='<meta name="robots" content="noindex,nofollow"><script src="/theme.js"></script>'
+ header=base[base.index('<header>'):base.index('</header>')+9]
+ header=re.sub(r'<button class="install-trigger nav-install">.*?</button>','<a href="'+pre+'/install/">'+t('앱 설치','Install app')+'</a>',header)
+ header=re.sub(r'href="/"(?= data-language="ko")','href="/account/"',header)
+ header=re.sub(r'href="/en/"(?= data-language="en")','href="/en/account/"',header)
+ avatar_opts=''.join('<option value="'+k+'">'+name+'</option>' for k,name in [('timer',t('시계 친구','Timer pal')),('coin',t('동전 친구','Coin pal')),('pencil',t('연필 친구','Pencil pal')),('calendar',t('달력 친구','Calendar pal')),('paper',t('종이 친구','Paper pal')),('robot',t('로봇 친구','Robot pal'))])
+ html=head+'</head><body>'+header+f'''<main id="memberPage" class="member-page">
+ <a class="member-back" href="{pre}/">← {t('도구로 돌아가기','Back to tools')}</a>
+ <div class="member-intro"><span class="member-eyebrow">MY DAILY KIT</span><h1>{t('나의 작은 도구함','Your little toolbox')}</h1><p>{t('어느 기기에서든, 내가 쓰던 도구와 기록 그대로.','Your favorite tools and progress, wherever you go.')}</p></div>
+ {promo(en,True)}
+ <p id="memberStatus" class="member-status" role="status" aria-live="polite">{t('회원 연결을 확인하고 있어요…','Checking your account…')}</p>
+ <section id="memberAuth" class="member-card member-auth"><h2>{t('로그인 · 회원가입','Sign in · Join')}</h2><p>{t('구글로 간편하게 시작하거나 이메일을 이용하세요.','Continue with Google or use your email.')}</p><button id="memberGoogle" data-member-action class="member-google" type="button"><b aria-hidden="true">G</b> {t('구글로 계속하기','Continue with Google')}</button><div class="member-divider">{t('또는 이메일로','or with email')}</div>
+ <form id="memberLogin"><label>{t('이메일','Email')}<input id="memberEmail" type="email" autocomplete="email" required maxlength="254" placeholder="you@example.com"></label><label>{t('비밀번호','Password')}<input id="memberPassword" type="password" autocomplete="current-password" required maxlength="128" placeholder="{t('가입 시 10자 이상','At least 10 characters for signup')}"></label><button data-member-action class="member-primary" type="submit">{t('이메일로 로그인','Sign in with email')}</button><button id="memberForgot" data-member-action class="member-text" type="button">{t('비밀번호를 잊었나요?','Forgot password?')}</button>
+ <details class="member-signup"><summary>{t('이메일로 처음 가입하시나요?','New here? Create an email account')}</summary><label class="member-check"><input id="memberConsent" type="checkbox"><span><a href="{pre}/terms/">{t('이용 안내','Terms')}</a> · <a href="{pre}/privacy/">{t('개인정보 안내','Privacy notice')}</a>{t('를 읽고 동의합니다.',' — I have read and agree.')}</span></label><button id="memberSignup" data-member-action class="member-secondary" type="button">{t('위 이메일과 비밀번호로 가입','Create account with the email above')}</button></details></form><p class="member-small">{t('구글로 계속하면 이용 안내와 개인정보 안내가 적용됩니다. 가입하지 않아도 도구와 게임을 사용할 수 있어요.','Our terms and privacy notice apply when continuing with Google. Tools and games are also available without an account.')}</p></section>
+ <section id="memberSigned" class="member-card" hidden><div class="member-signed-head"><div><span class="member-eyebrow">MY ACCOUNT</span><h2 id="memberWelcome"></h2><p id="memberEmailLabel" class="member-small"></p></div><div class="member-wallet"><span>⚙</span><strong id="memberGP">0 GP</strong><small>{t('기어포인트','Gear Points')}</small></div></div><p class="member-small">{t('출석과 검증된 게임 완료로 GP를 모으세요. 하트와 GP 사용처는 다음 단계에서 연결합니다.','Collect GP from check-ins and verified game completions. Hearts and GP spending will follow.')}</p><button id="memberLogout" data-member-action class="member-text">{t('로그아웃','Sign out')}</button></section>
+ <section id="memberRewards" class="member-card gp-card" hidden><div class="gp-title"><div><span class="member-eyebrow">GEAR POINTS</span><h2>{t('매일 조금씩, 기어포인트','A little GP every day')}</h2></div><span class="gp-gear" aria-hidden="true">⚙</span></div><p id="gpDay" class="member-small"></p><p id="gpStreak" class="member-small"></p><div id="gpStreakSteps" class="attendance-stamps account-stamps" aria-label="7-day streak"></div><div class="gp-actions"><button id="gpCheckin" class="member-primary">{t('출석 체크 · +20 GP','Check in · +20 GP')}</button><span id="gpRepeat" class="member-small"></span></div><p id="gpStatus" class="member-status" role="status"></p><details class="gp-rules"><summary>{t('GP는 어떻게 모으나요?','How do I earn GP?')}</summary><ul><li>{t('출석: 한국 시간 기준 하루 한 번 +20 GP. 연속 7일마다 보너스 +100 GP (7·14·21일…). 하루를 건너뛰면 연속 일수는 다시 시작합니다.','Daily check-in: +20 GP per Korea calendar day. Every 7 consecutive days earns +100 bonus GP (days 7, 14, 21…). Missing a day resets the streak.')}</li><li>{t('퍼즐·스도쿠: 계정에서 단계 첫 완료 +10 GP','Puzzle/sudoku: +10 GP for each stage’s first account completion')}</li><li>{t('사과게임: 1단계 이상 완료 · 클래식 10점 이상 · 챌린지: 3미션·1,000점 이상일 때 첫 달성 +10 GP','Apple: clear at least one stage; classic: 10+ points; challenge: 3+ missions and 1,000+ points. First qualifying run earns +10 GP.')}</li><li>{t('이후 같은 단계·게임 재완료 +2 GP, 모든 게임 합산 하루 20 GP까지','Replays: +2 GP, up to 20 GP per day across all games')}</li><li>{t('온라인 검증 기록만 지급합니다. 보유 아이템 사용 퍼즐·스도쿠 랜덤 연습·실시간 대결·가져온 과거 기록은 제외합니다.','Only online verified records qualify. Inventory-assisted puzzle runs, random sudoku practice, live duels and imported past records are excluded.')}</li></ul></details><div class="gp-history-head"><h3>{t('최근 적립 내역','Recent activity')}</h3><button id="gpRefresh" class="member-text">{t('새로고침','Refresh')}</button></div><p id="gpEmpty" class="member-small">{t('아직 적립 내역이 없어요. 오늘 출석부터 시작해 보세요.','No activity yet. Start with today’s check-in.')}</p><ol id="gpHistory" class="gp-history"></ol></section>
+ <div class="member-columns"><section id="memberProfile" class="member-card" hidden><h2 id="memberProfileTitle">{t('내 프로필','My profile')}</h2><form id="memberProfileForm"><label>{t('별명 · 필수','Nickname · required')}<input id="memberNick" minlength="2" maxlength="12" required autocomplete="nickname" placeholder="{t('2~12자','2–12 characters')}"></label><div class="member-avatar-row"><img id="memberAvatarPreview" src="/pixel-mascots/v2-ui/timer.svg" alt="" width="64" height="64"><label>{t('프로필 캐릭터','Profile character')}<select id="memberAvatar">{avatar_opts}</select></label></div><label>{t('자기소개 · 선택','About you · optional')}<textarea id="memberBio" rows="3" maxlength="160" placeholder="{t('나를 소개하는 짧은 한마디','A little about you')}"></textarea></label><p class="member-small">{t('별명은 게임 이름으로 사용할 수 있어요. 이메일과 계정 저장본은 다른 회원에게 공개되지 않습니다.','Use your nickname in games. Your email and cloud saves are private.')}</p><button data-member-action class="member-primary" type="submit">{t('프로필 저장','Save profile')}</button></form></section>
+ <section id="memberCloud" class="member-card" hidden><span class="member-eyebrow">SAVE & CONTINUE</span><h2>{t('기록 이어 쓰기','Keep your progress')}</h2><p id="memberSyncState"></p><p id="memberCloudInfo" class="member-small"></p><div class="member-save-note">{t('즐겨찾기 · 퍼즐/스도쿠 완료 단계 · 사과게임/챌린지 기기 기록 · 퍼즐 보유 아이템','Favorites · completed puzzle/sudoku stages · local apple/challenge records · puzzle inventory')}</div><p class="member-small">{t('진행 중인 판은 이 기기에 남습니다. 계정 저장본은 공식 순위표로 등록되지 않으며, 기존 순위표는 기기별로 유지됩니다.','In-progress games stay on this device. Cloud copies do not create verified scores. Existing leaderboards remain device-based.')}</p><div id="cloudChoices" class="member-stack"><button id="memberImport" data-member-action class="member-primary">{t('이 기기 기록을 계정에 저장','Save this device to account')}</button><button id="memberRestore" data-member-action class="member-secondary">{t('계정 기록을 이 기기로 가져오기','Restore account save to this device')}</button></div><div id="cloudControls" class="member-stack" hidden><button id="memberSync" data-member-action class="member-primary">{t('지금 저장','Save now')}</button><button id="memberReconnect" class="member-text">{t('저장 방향 다시 선택','Choose save direction again')}</button></div><p id="cloudStatus" class="member-status" role="status"></p></section></div>
+ <section id="memberRecovery" class="member-card" hidden><h2>{t('새 비밀번호 설정','Set a new password')}</h2><form id="memberPasswordForm"><label>{t('새 비밀번호 · 10자 이상','New password · at least 10 characters')}<input id="memberNewPassword" type="password" required minlength="10" maxlength="128" autocomplete="new-password"></label><button data-member-action class="member-primary">{t('비밀번호 변경','Update password')}</button></form></section>
+ <details id="memberDeleteArea" class="member-delete" hidden><summary>{t('회원 탈퇴','Delete account')}</summary><p>{t('계정·프로필·GP·계정 저장본을 삭제합니다. 공개된 기존 기기 순위 기록은 문의 페이지에서 별도로 삭제 요청할 수 있습니다.','Deletes your account, profile, GP and cloud save. Existing device leaderboard removal can be requested through the contact page.')}</p><button id="memberDeleteOpen" class="member-secondary">{t('탈퇴 안내 확인','Review account deletion')}</button></details>
+ <p class="member-footer"><a href="{pre}/privacy/">{t('개인정보 안내','Privacy notice')}</a> · <a href="{pre}/terms/">{t('이용 안내','Terms')}</a> · <a href="{pre}/contact/">{t('문의','Contact')}</a></p>
+ <dialog id="memberRestoreDialog" class="member-dialog"><h2>{t('계정 기록으로 바꿀까요?','Restore account progress?')}</h2><p>{t('이 기기의 즐겨찾기·완료 기록·보유 아이템이 계정 저장본으로 바뀌고, 진행 중인 판은 종료됩니다. 현재 기록이 필요하면 먼저 계정에 저장하세요.','This replaces local favorites, completed records and inventory with the account save and ends in-progress games. Save this device first if you need its progress.')}</p><div class="member-stack"><button id="memberRestoreConfirm" data-member-action class="member-primary">{t('가져오기','Restore')}</button><button id="memberRestoreCancel" class="member-secondary">{t('취소','Cancel')}</button></div></dialog>
+ <dialog id="memberDeleteDialog" class="member-dialog"><h2>{t('계정을 삭제할까요?','Delete your account?')}</h2><p>{t('계정과 계정 저장본은 복구할 수 없습니다. 삭제하려면 DELETE를 입력하세요.','Your account and cloud save cannot be recovered. Type DELETE to confirm.')}</p><form id="memberDeleteForm"><label>{t('삭제 확인','Confirm deletion')}<input id="memberDeleteText" required pattern="DELETE" autocomplete="off"></label><button data-member-action class="member-danger">{t('영구 탈퇴','Permanently delete account')}</button><button id="memberDeleteCancel" type="button" class="member-secondary">{t('취소','Cancel')}</button></form></dialog></main></body></html>'''
+ out=P/('en/account' if en else 'account');out.mkdir(parents=True,exist_ok=True);(out/'index.html').write_text(html)
+for file in P.rglob('index.html'):
+ if '/app-tools/' in str(file):continue
+ s=file.read_text();en='<html lang="en"' in s;pre='/en' if en else '';label=tr(en,'로그인','Sign in')
+ if '<header' not in s:continue
+ if 'class="member-link"' not in s:
+  a=f'<a class="member-link" href="{pre}/account/">{label}</a>'
+  if '<nav>' in s:s=s.replace('<nav>','<nav>'+a,1)
+  else:s=s.replace('</header>',a+'</header>',1)
+ if '/member.js' not in s:s=s.replace('</head>',ASSETS+'</head>')
+ elif '/member-rewards.js' not in s:s=s.replace('<script src="/member.js" defer></script>','<script src="/member-rewards.js" defer></script><script src="/member.js" defer></script>')
+ if file.parent.name in ['privacy','terms'] and 'id="memberPrivacy"' not in s:
+  if file.parent.name=='privacy':content=tr(en,'선택적으로 회원가입을 제공하며 Supabase Auth를 통해 이메일·구글 계정 식별정보와 로그인 세션을 처리합니다. 별명, 선택한 캐릭터, 선택한 자기소개, GP 잔액과 사용자가 연결한 즐겨찾기·게임 기기 기록을 계정에 저장합니다. 서비스 데이터는 Supabase 서울 리전을 사용합니다. 계정 기록은 본인만 접근하도록 제한하며 회원 탈퇴 시 계정에 연결된 자료를 삭제합니다. 구글 프로필 사진을 자동 공개하지 않습니다. 로그인 세션은 브라우저에 저장되므로 공용 기기에서는 로그아웃해 주세요. 계정 기능은 선택이며 도구 입력 파일·계산 내용을 회원 기록으로 수집하지 않습니다.','Optional accounts use Supabase Auth for email/Google identity and login sessions. We store your nickname, selected character, optional bio, GP balance and the favorites/local game records you choose to connect. Service data uses the Supabase Seoul region. Cloud account records are restricted to their owner and removed on account deletion. Google profile photos are not published automatically. Sessions are stored in your browser; sign out on shared devices. Tool input files and calculations are not collected as account records.')
+  else:content=tr(en,'도구와 게임은 가입 없이 이용할 수 있습니다. 회원은 별명을 설정하고 기록 보관을 선택할 수 있습니다. 계정 저장본은 기기 기록의 사본이며 공식 순위표 검증을 대체하지 않습니다. 여러 기기에서 동시에 변경하면 저장 방향을 다시 선택해야 합니다. GP는 현금이나 환급 가능한 자산이 아닙니다. 출석·검증된 게임 완료 보상은 한국 시간 기준으로 지급합니다. 연속 출석 7일마다 보너스 100 GP를 추가 지급하며, 하루를 빠뜨리면 연속 일수가 다시 시작됩니다. 재완료 보상은 하루 20 GP로 제한합니다. GP 사용 기능은 아직 제공하지 않습니다. 타인의 개인정보나 불쾌한 표현을 별명·소개에 사용하지 마세요.','Tools and games work without signup. Members may choose a nickname and connect cloud saves. Cloud saves are local progress copies, not verified leaderboard submissions. Concurrent changes require choosing a save direction. GP is not cash or a redeemable asset. Check-in and verified game rewards use the Korea calendar day. Every seven consecutive check-ins earns 100 bonus GP; missing a day resets the streak. Replay rewards are limited to 20 GP per day. Spending is not yet available. Do not put others’ personal information or abusive content in your nickname or bio.')
+  s=s.replace('</main>','<section id="memberPrivacy"><h2>'+tr(en,'선택 회원 기능','Optional membership')+'</h2><p>'+content+'</p></section></main>',1)
+ if file.parent.name=='privacy': s=s.replace('업데이트: 2026년 10월 1일','업데이트: 2026년 10월 28일').replace('Updated: October 1, 2026','Updated: October 28, 2026')
+ if file.parent.name=='privacy' and 'id="gpPrivacy"' not in s:
+  notice=tr(en,'GP 적립 내역에는 지급 시각, 금액, 사유, 게임·단계를 계정과 연결해 보관하며 본인만 조회할 수 있습니다. 탈퇴 시 계정의 적립 내역과 잔액을 삭제합니다. 중복 지급 방지를 위한 기기 검증 기록은 계정과 분리해 관리합니다.','GP activity stores the award time, amount, reason, game and stage under your account, visible only to you. Account deletion removes your ledger and balance. Device verification receipts used to prevent duplicate rewards are kept separately from your account.')
+  s=s.replace('</main>','<section id="gpPrivacy"><h2>'+tr(en,'기어포인트 적립 내역','Gear Point activity')+'</h2><p>'+notice+'</p></section></main>',1)
+ if 'class="attendance-nav"' not in s:
+  link='<a class="attendance-nav" href="'+('#memberAuth' if account else pre+'/account/#attendance')+'">'+tr(en,'출석 · +20 GP','Check in · +20 GP')+'</a>'
+  s=s.replace('<nav>','<nav>'+link,1) if '<nav>' in s else s.replace('</header>',link+'</header>',1)
+ if file in [P/'index.html',P/'en/index.html'] and 'id="attendance"' not in s:
+  s=s.replace('<section id="gameHub"',promo(en)+'<section id="gameHub"',1)
+ if file in [P/'index.html',P/'en/index.html'] and 'id="attendance"' in s:
+  heading=re.search(r'<h2 class="browse-heading">.*?</h2>',s)
+  if heading:
+   s=s.replace(heading.group(0),'',1).replace('<div class="chips" id="filters">',heading.group(0)+'<div class="chips" id="filters">',1)
+ if 'class="attendance-nav"' in s and 'attendance-nav-short' not in s:
+  s=re.sub(r'(<a class="attendance-nav"[^>]*>)(.*?)(</a>)',lambda m:m.group(1)+'<span class="attendance-nav-full">'+m.group(2)+'</span><span class="attendance-nav-short">'+tr(en,'출석','Check in')+'</span>'+m.group(3),s,count=1)
+ if file.parent.name=='terms':
+  s=s.replace('출석·검증된 게임 완료 보상은 한국 시간 기준으로 지급되며, 재완료 보상은 하루 20 GP로 제한합니다.','출석·검증된 게임 완료 보상은 한국 시간 기준으로 지급합니다. 연속 출석 7일마다 보너스 100 GP를 추가 지급하며, 하루를 빠뜨리면 연속 일수가 다시 시작됩니다. 재완료 보상은 하루 20 GP로 제한합니다.')
+  s=s.replace('Check-in and verified game rewards use the Korea calendar day; replay rewards are limited to 20 GP per day.','Check-in and verified game rewards use the Korea calendar day. Every seven consecutive check-ins earns 100 bonus GP; missing a day resets the streak. Replay rewards are limited to 20 GP per day.')
+ file.write_text(s)
+sw=P/'sw.js';s=sw.read_text();s=re.sub(r"haru-v\d+","haru-v97",s);s=s.replace("if(e.request.method!=='GET'||", "if(new URL(e.request.url).pathname.includes('/account/'))return;if(e.request.method!=='GET'||") if "pathname.includes('/account/')" not in s else s
+sw.write_text(s)
+print('Membership pages and links updated')
+
+# Keep the next membership layer present when rebuilding account pages.
+import subprocess,sys
+subprocess.run([sys.executable,str(Path(__file__).resolve().parent/"build_hearts.py")],check=True)
+
+subprocess.run([sys.executable,str(Path(__file__).resolve().parent/"build_profile_styles.py")],check=True)
+
+subprocess.run([sys.executable,str(Path(__file__).resolve().parent/"build_member_league.py")],check=True)
+
+subprocess.run([sys.executable,str(Path(__file__).resolve().parent/"build_member_missions.py")],check=True)
+
+subprocess.run([sys.executable,str(Path(__file__).resolve().parent/"build_member_sync.py")],check=True)
+
+subprocess.run([sys.executable,str(Path(__file__).resolve().parent/"build_friend_challenge.py")],check=True)
+subprocess.run([sys.executable,str(Path(__file__).resolve().parent/"build_weekly_rewards.py")],check=True)
+
+subprocess.run([sys.executable,str(Path(__file__).resolve().parent/"build_unlimited_hearts.py")],check=True)

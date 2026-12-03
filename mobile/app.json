@@ -1,0 +1,61 @@
+{
+  "expo": {
+    "name": "DailyKit · 하루 도구",
+    "slug": "dailykit",
+    "version": "0.3.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "site.dailykit.app",
+      "infoPlist": {
+        "NSAppTransportSecurity": {
+          "NSAllowsLocalNetworking": true,
+          "NSAllowsArbitraryLoadsInWebContent": true
+        },
+        "NSPhotoLibraryAddUsageDescription": "변환한 이미지를 사진 앱에 저장할 때 사용합니다.",
+        "NSPhotoLibraryUsageDescription": "선택한 사진을 내 계정의 프로필 사진으로 사용할 때 접근합니다."
+      },
+      "usesAppleSignIn": true
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/icon.png",
+        "backgroundColor": "#2854e8"
+      },
+      "predictiveBackGestureEnabled": false,
+      "package": "site.dailykit.app",
+      "allowBackup": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-web-browser",
+      "expo-sharing",
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "usesCleartextTraffic": true
+          }
+        }
+      ],
+      "./plugins/with-offline-tools.js",
+      "expo-router",
+      "expo-secure-store",
+      "expo-apple-authentication"
+    ],
+    "scheme": "dailykit",
+    "updates": {
+      "enabled": false
+    },
+    "owner": "nangge",
+    "extra": {
+      "eas": {
+        "projectId": "21ac58c7-05c3-46f6-8838-c2d5e2376a94"
+      }
+    }
+  }
+}

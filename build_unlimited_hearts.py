@@ -1,0 +1,28 @@
+from pathlib import Path
+import re
+P=Path(__file__).resolve().parent/'dist'
+for p in P.rglob('index.html'):
+ s=p.read_text()
+ if '/member.js' not in s:continue
+ en='<html lang="en"' in s;T=lambda a,b:b if en else a
+ if p.parent.name=='account' or 'id="heartGameBar"' in s:
+  if '/member-passes.js' not in s:s=s.replace('<script src="/member.js"','<script src="/member-passes.js" defer></script><script src="/member.js"',1)
+  if 'id="passDialog"' not in s:
+   modal=f'''<dialog id="passDialog" class="member-dialog pass-dialog" aria-labelledby="passTitle"><div class="daily-heading"><div><span class="member-eyebrow">UNLIMITED HEARTS</span><h2 id="passTitle">{T('무제한 하트 보관함','Unlimited heart inventory')}</h2></div><button id="passClose" class="member-text" type="button" aria-label="{T('닫기','Close')}">✕</button></div><strong id="passActive" class="pass-active"></strong><p id="passBalance" class="member-small"></p><p class="member-small">{T('구매·보상은 보관함에 저장됩니다. 직접 사용하면 시작되고, 앱을 닫아도 시간이 흐릅니다.','Purchased and earned passes are stored. Time starts only on use and continues while the app is closed.')}</p><section id="passConfirmPanel" class="pass-confirm" hidden><h3>{T('지금 사용하시겠어요?','Activate now?')}</h3><p id="passConfirmText"></p><div class="pass-actions"><button id="passConfirm" class="member-primary" type="button">{T('지금 사용하기','Activate now')}</button><button id="passCancel" class="member-secondary" type="button">{T('취소','Cancel')}</button></div></section><div id="passCatalog" class="pass-catalog"></div><p id="passStatus" class="member-status" role="status"></p><button id="passRetry" class="member-secondary" type="button" hidden>{T('지난 요청 다시 확인','Check pending request')}</button><button id="passRefresh" class="member-text" type="button">{T('보관함 새로고침','Refresh inventory')}</button><p class="member-small">{T('추가 사용 시 남은 시간 뒤에 합산됩니다. 기본 하트는 계속 회복되고, 무제한 시간에 시작한 판은 시간이 끝나도 하트를 차감하지 않습니다.','Extra passes extend remaining time. Base hearts keep recovering. Runs started while active stay free even if the pass expires.')}</p></dialog>'''
+   s=s.replace('</body>',modal+'</body>')
+  if 'id="heartGameBar"' in s and 'id="heartPassOpen"' not in s:s=s.replace('<button id="heartBuy"','<button id="heartPassOpen" data-pass-open type="button">♥∞ '+T('이용권','Passes')+'</button><button id="heartBuy"',1)
+ if p.parent.name=='account':
+  if 'id="memberPasses"' not in s:
+   card=f'''<section id="memberPasses" class="member-card"><div class="daily-heading"><div><span class="member-eyebrow">PLAY YOUR WAY</span><h2>{T('원할 때 꺼내 쓰는 무제한 하트','Unlimited hearts, when you choose')}</h2></div><strong id="passAccountActive" class="pass-active"></strong></div><p id="passAccountCount" class="member-small"></p><button data-pass-open class="member-primary" type="button">{T('♥∞ 보관함 · GP로 구매','♥∞ Inventory · Buy with GP')}</button><p id="passAccountStatus" class="member-status" role="status"></p><details class="pass-details"><summary>{T('달성 보상 보기 · 보관함에 받기','View and claim achievement rewards')}</summary><ul id="passRewards" class="pass-rewards"></ul><p class="member-small">{T('오늘의 미션 3개 완료는 매일 15분권 1개, 출석은 기존 100 GP 보너스가 지급된 7일 주기마다 15분권 1개입니다. 퍼즐은 서버에서 확인한 서로 다른 완료 단계 수로 최초 한 번씩 지급합니다. 기존 검증 기록도 인정하며 최고 도달 단계·오프라인 저장본으로 계산하지 않습니다.','All 3 daily missions earn one 15-minute pass each day. Each 7-day check-in bonus of 100 GP also earns one 15-minute pass. Puzzle milestones count distinct server-verified cleared levels, once each. Existing verified progress qualifies; highest reached levels and offline saves do not count.')}</p></details><details class="pass-details"><summary>{T('최근 이용권 내역','Recent pass activity')}</summary><ul id="passHistory" class="gp-history"></ul></details></section>'''
+   s=s.replace('<section id="memberMissions"',card+'<section id="memberMissions"',1)
+  if 'id="passDailyClaim"' not in s:s=s.replace('<div id="missionGrid" class="mission-grid"></div>','<div id="missionGrid" class="mission-grid"></div><div class="pass-daily-gift"><div><strong>♥∞ '+T('전체 완료 보상 · 15분권','Complete-all reward · 15-minute pass')+'</strong><p id="passDailyState" class="member-small"></p></div><button id="passDailyClaim" class="member-secondary" type="button">'+T('로그인하고 참여','Sign in to start')+'</button></div>',1)
+ if p.parent.name in ['terms','privacy'] and 'id="unlimitedPassRules"' not in s:
+  text=T('무제한 하트 이용권은 GP 구매 또는 달성 보상으로 보관됩니다. 15·30·45·60분권의 가격은 각각 40·70·100·130 GP입니다. 직접 사용하면 서버 기준으로 시간이 시작되고 앱을 닫아도 흐르며, 추가 사용 시간은 남은 시간에 더해집니다. 활성 중 시작한 온라인 판은 하트를 쓰거나 반환하지 않으며 정상 검증·GP·미션 기준을 적용합니다. 일일 전체 미션 보상은 한국 시간 기준 당일 수령해야 합니다. 구매·사용·보상 이력과 만료 시각은 본인에게만 표시하고 탈퇴 시 삭제합니다. 이용권과 GP에는 현금 가치가 없습니다.','Passes are stored after GP purchase or achievement claims. 15/30/45/60-minute passes cost 40/70/100/130 GP. Server time starts on use, continues while the app is closed, and extra passes extend remaining time. Runs started while active neither spend nor return hearts and keep normal verification, GP and mission rules. Daily complete-all rewards must be claimed on that Korea calendar day. Pass history and expiry are private and deleted with your account. Passes and GP have no cash value.')
+  s=s.replace('</main>','<section id="unlimitedPassRules"><h2>'+T('무제한 하트 이용권','Unlimited heart passes')+'</h2><p>'+text+'</p></section></main>')
+ p.write_text(s)
+p=P/'sw.js';p.write_text(re.sub(r'haru-v\d+','haru-v100',p.read_text()))
+print('Unlimited passes UI and daily gift added (KO/EN)')
+
+# Homepage install action runs last so responsive overrides survive regeneration.
+import runpy
+runpy.run_path(str(Path(__file__).resolve().parent / 'build_home_install.py'))

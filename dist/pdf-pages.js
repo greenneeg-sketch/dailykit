@@ -1,0 +1,3 @@
+'use strict';
+const HaruPdfPages={parse(text,total){if(!Number.isInteger(total)||total<1)throw Error('PAGES');if(!text.trim()){if(total>50)throw Error('LIMIT');return Array.from({length:total},(_,i)=>i+1)}const set=new Set();for(const part of text.split(',')){const m=part.trim().match(/^(\d+)(?:\s*-\s*(\d+))?$/);if(!m)throw Error('PAGES');const a=Number(m[1]),b=Number(m[2]||m[1]);if(a<1||b<a||b>total)throw Error('PAGES');if(b-a>=50)throw Error('LIMIT');for(let n=a;n<=b;n++){set.add(n);if(set.size>50)throw Error('LIMIT')}}return [...set].sort((a,b)=>a-b)}};
+if(typeof module!=='undefined')module.exports=HaruPdfPages;

@@ -1,0 +1,1 @@
+{"id": "/apple/", "name": "도구친구 사과게임", "short_name": "사과게임", "lang": "ko", "start_url": "/apple/", "scope": "/", "display": "standalone", "background_color": "#f2f4ed", "theme_color": "#597c69", "icons": [{"src": "/icon-toolbox-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "/icon-toolbox-512.png", "sizes": "512x512", "type": "image/png"}]}

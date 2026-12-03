@@ -1,0 +1,11 @@
+(()=>{'use strict';const $=id=>document.getElementById(id),en=document.documentElement.lang==='en',t=(a,b)=>en?b:a;let mode='ko',composing=false;
+function update(){const input=$('keyboardInput').value;$('keyboardOutput').value=mode==='ko'?HaruKeyboard.toKorean(input):HaruKeyboard.toEnglish(input);$('keyboardCount').textContent=input.length.toLocaleString()+t(' / 50,000자',' / 50,000 characters');$('keyboardCopy').disabled=!$('keyboardOutput').value;$('keyboardSwap').disabled=!$('keyboardOutput').value;}
+function direction(value){mode=value;for(const m of ['ko','en'])$('keyboard-'+m).setAttribute('aria-pressed',String(m===mode));$('keyboardInput').placeholder=mode==='ko'?'dkssudgktpdy':t('안녕하세요','안녕하세요');$('keyboardStatus').textContent='';update();}
+for(const m of ['ko','en'])$('keyboard-'+m).onclick=()=>direction(m);
+$('keyboardInput').addEventListener('compositionstart',()=>{composing=true});$('keyboardInput').addEventListener('compositionend',()=>{composing=false;update()});$('keyboardInput').addEventListener('input',()=>{if(!composing){$('keyboardStatus').textContent='';update()}});
+$('keyboardClear').onclick=()=>{$('keyboardInput').value='';$('keyboardStatus').textContent='';update();$('keyboardInput').focus()};
+$('keyboardExample').onclick=()=>{$('keyboardInput').value=mode==='ko'?'dkssudgktpdy! gkfn ehrn':'안녕하세요! 하루 도구';update();$('keyboardStatus').textContent=t('예시를 불러왔어요.','Example loaded.')};
+$('keyboardPaste').onclick=async()=>{try{const v=await navigator.clipboard.readText();$('keyboardInput').value=v.slice(0,50000);update();$('keyboardStatus').textContent=v.length>50000?t('앞 50,000자까지 붙여넣었어요.','Pasted the first 50,000 characters.'):t('붙여넣었어요.','Pasted.')}catch{$('keyboardInput').focus();$('keyboardStatus').textContent=t('입력칸을 길게 누르거나 Ctrl/⌘+V로 붙여넣어 주세요.','Long-press the input or use Ctrl/⌘+V to paste.')}};
+$('keyboardCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('keyboardOutput').value);$('keyboardStatus').textContent=t('결과를 복사했어요.','Result copied.')}catch{$('keyboardOutput').focus();$('keyboardOutput').select();$('keyboardStatus').textContent=t('결과를 선택했어요. 복사를 눌러 주세요.','Result selected. Use Copy.')}};
+$('keyboardSwap').onclick=()=>{$('keyboardInput').value=$('keyboardOutput').value;direction(mode==='ko'?'en':'ko')};direction('ko');
+})();

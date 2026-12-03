@@ -1,0 +1,1 @@
+{"id": "/sudoku/", "name": "도구친구 스도쿠 · 하루도구", "short_name": "스도쿠", "lang": "ko", "start_url": "/sudoku/", "scope": "/", "display": "standalone", "background_color": "#edf0e3", "theme_color": "#597c69", "icons": [{"src": "/icon-toolbox-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "/icon-toolbox-512.png", "sizes": "512x512", "type": "image/png"}]}

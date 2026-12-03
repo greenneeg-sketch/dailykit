@@ -1,0 +1,406 @@
+{
+  "version": 2,
+  "grid": 96,
+  "lighting": "upper-left",
+  "characters": {
+    "market-dashboard": {
+      "kind": "screen",
+      "palette": "mint",
+      "colors": 20,
+      "pixels": 4542,
+      "sha256": "5e95fa291816c8e3d414b2d6d1e0b92f7425e3cece05924d0695856f3593f154"
+    },
+    "capital-gains": {
+      "kind": "safe",
+      "palette": "mint",
+      "colors": 23,
+      "pixels": 4177,
+      "sha256": "4fbeeb582ab6126433eb8817ee277131b16ff155eb0b1395539d4a3ebf9236b3"
+    },
+    "stopwatch": {
+      "kind": "watch",
+      "palette": "blue",
+      "colors": 18,
+      "pixels": 3873,
+      "sha256": "5b49fb1726f4094d2b071e283399442cdc427ef8461fcd958d922c05e889b1c9"
+    },
+    "clock": {
+      "kind": "screen",
+      "palette": "blue",
+      "colors": 19,
+      "pixels": 4542,
+      "sha256": "b53eb6a387913c4d6ac300c067e344c217c4511671975ccb8368730ce04d0584"
+    },
+    "dday": {
+      "kind": "calendar",
+      "palette": "pink",
+      "colors": 18,
+      "pixels": 4511,
+      "sha256": "59ab3ab4fac2f6cffac5cad14133433619108fb2fecab1f00668f8cfb15a2aec"
+    },
+    "date": {
+      "kind": "calendar",
+      "palette": "blue",
+      "colors": 18,
+      "pixels": 4511,
+      "sha256": "54c437bfa1477f373ea93ac3e5a66777b657e221cd6387d09fd0e345fb9d66de"
+    },
+    "age": {
+      "kind": "cake",
+      "palette": "pink",
+      "colors": 23,
+      "pixels": 3220,
+      "sha256": "2d7e76bf1a8e33f1dca01bce5fc6436ecafdbce90fe3eaf9b182a5161a76df77"
+    },
+    "world": {
+      "kind": "globe",
+      "palette": "mint",
+      "colors": 21,
+      "pixels": 3620,
+      "sha256": "d40cea037086ef18b533ab60fef316ea34a8ce58f4fe8a6992add2aa82996c18"
+    },
+    "discount": {
+      "kind": "tag",
+      "palette": "orange",
+      "colors": 18,
+      "pixels": 3909,
+      "sha256": "d916a42895780f9ce288f25793ad907b090628eebf0403de78ed3aee72161e12"
+    },
+    "unit": {
+      "kind": "scale",
+      "palette": "mint",
+      "colors": 20,
+      "pixels": 3206,
+      "sha256": "ca6489b29ada0302794bfc93fa8d4eec550ec5c763a5c072b690435a07448b1c"
+    },
+    "bundle": {
+      "kind": "gift",
+      "palette": "pink",
+      "colors": 23,
+      "pixels": 4052,
+      "sha256": "e0a1b9646886e9e40ca3a4d312b100ac666dcbf56cd3fdbde19b3fabcb559d3f"
+    },
+    "split": {
+      "kind": "receipt",
+      "palette": "blue",
+      "colors": 17,
+      "pixels": 4164,
+      "sha256": "803246605938d134d191807d83484724ebfb4c4090d2b66d6fdf535934711da0"
+    },
+    "compress": {
+      "kind": "photo",
+      "palette": "mint",
+      "colors": 21,
+      "pixels": 4368,
+      "sha256": "b83ec12e03a9b39c55230bce1e943d2686ebb53e50f4ac55ccddada2b61677e1"
+    },
+    "resize": {
+      "kind": "photo",
+      "palette": "blue",
+      "colors": 26,
+      "pixels": 4368,
+      "sha256": "dcc90cdf43d4cce0d93ebbcc9a7eb7b6d89124efaf27d0b40133df0a4e70fe63"
+    },
+    "crop": {
+      "kind": "photo",
+      "palette": "purple",
+      "colors": 26,
+      "pixels": 4368,
+      "sha256": "8b607b01cae3d789bfefbb4d95bc50bc6b7e515c6029369507d8146dd5e134a6"
+    },
+    "convert": {
+      "kind": "photo",
+      "palette": "orange",
+      "colors": 26,
+      "pixels": 4368,
+      "sha256": "901dc063787a253141cc6a7723ff3a73d0db18959e5c4b7c6c6a9f8043647a18"
+    },
+    "redact": {
+      "kind": "photo",
+      "palette": "pink",
+      "colors": 26,
+      "pixels": 4368,
+      "sha256": "0156dbb77886cbfc58734ab0c5927559f3e8c4389bde4155c8755bb31cc28d1d"
+    },
+    "wheel": {
+      "kind": "wheel",
+      "palette": "purple",
+      "colors": 23,
+      "pixels": 4003,
+      "sha256": "e0be1ef9c96668ddec057c573d67c6ad03fc3a1a3bd253a8a3466f9ef474fa12"
+    },
+    "draw": {
+      "kind": "ticket",
+      "palette": "orange",
+      "colors": 18,
+      "pixels": 4238,
+      "sha256": "859f42f82b36a85c35d5e0938c73ca2119acc685aee7c7bc47b4636e8b42d3f1"
+    },
+    "teams": {
+      "kind": "friends",
+      "palette": "mint",
+      "colors": 22,
+      "pixels": 3971,
+      "sha256": "309f5590de538193f68961e4cc0782068b04bfb3618394ee47daee862909ca3d"
+    },
+    "food": {
+      "kind": "bowl",
+      "palette": "orange",
+      "colors": 23,
+      "pixels": 2995,
+      "sha256": "62f5b2909a19f689ca04db44a3e7822dc89b6b18ca0430342930e0fc50e0bda7"
+    },
+    "count": {
+      "kind": "book",
+      "palette": "blue",
+      "colors": 19,
+      "pixels": 4604,
+      "sha256": "e3ca5ef87758fe33908ed27393ec08c7917914ac82d1b67ee670fac74b3bb3d9"
+    },
+    "clean": {
+      "kind": "broom",
+      "palette": "mint",
+      "colors": 23,
+      "pixels": 2916,
+      "sha256": "44e8d57b6d2f1281cf6d2e022d1b2460d7902960cdf3637b385587a78473800f"
+    },
+    "dedupe": {
+      "kind": "sheets",
+      "palette": "purple",
+      "colors": 18,
+      "pixels": 4739,
+      "sha256": "de31566f357a4f3a2d3e09e892f67d1abbeec8e21df1daf68ed8badb21f84559"
+    },
+    "exchange": {
+      "kind": "coins",
+      "palette": "blue",
+      "colors": 22,
+      "pixels": 3695,
+      "sha256": "c7d925329173b8de2d5fd66396f16e964fa6a115efb9ee36fc1c6b64986b4f6a"
+    },
+    "gold": {
+      "kind": "bar",
+      "palette": "gold",
+      "colors": 18,
+      "pixels": 3461,
+      "sha256": "e5ccb67be391d9dad19104ba799e8e9ebb31a0769802eb1a69fe10464e398cb8"
+    },
+    "crypto": {
+      "kind": "coin",
+      "palette": "orange",
+      "colors": 22,
+      "pixels": 3398,
+      "sha256": "1f9bcc7821a9150d380d45304787c0e5e1dffb90ee57771d977c26a8db297ba6"
+    },
+    "units": {
+      "kind": "ruler",
+      "palette": "mint",
+      "colors": 18,
+      "pixels": 3842,
+      "sha256": "8ed09ed195e1449c17a22e84901f5918bfad048b4026d6cb6ac7633e14588a7d"
+    },
+    "qr": {
+      "kind": "robot",
+      "palette": "purple",
+      "colors": 22,
+      "pixels": 3800,
+      "sha256": "e759e5ecf1be669baa42f5a617e1420e7912f618aaa9f31114d56bc21110a311"
+    },
+    "percent": {
+      "kind": "calculator",
+      "palette": "blue",
+      "colors": 22,
+      "pixels": 4264,
+      "sha256": "9c8c17973b4714b1c194e3dd393f62ff9fa4b925325fbe41ead22324b5bbaf55"
+    },
+    "savings": {
+      "kind": "pig",
+      "palette": "pink",
+      "colors": 22,
+      "pixels": 3868,
+      "sha256": "4e73c736c5bcea65744407be463717466db302fb9ea9c204f659ab3c8107b013"
+    },
+    "loan": {
+      "kind": "house",
+      "palette": "mint",
+      "colors": 23,
+      "pixels": 3618,
+      "sha256": "1b5d4339ca6f8b38123abacd6864301797ddab69619b9fb4d62e8a1171b34640"
+    },
+    "photo-pdf": {
+      "kind": "sheets",
+      "palette": "pink",
+      "colors": 18,
+      "pixels": 4739,
+      "sha256": "864ecefe9aa970b571fb31a209de8fb1a911e6d532f023aa55d4e0f302426b93"
+    },
+    "color": {
+      "kind": "drop",
+      "palette": "purple",
+      "colors": 18,
+      "pixels": 3279,
+      "sha256": "bc7bf44bdb2f704d81d989501da38f083553524b4dcae30d8dd71b7ab3d169ce"
+    },
+    "password": {
+      "kind": "lock",
+      "palette": "blue",
+      "colors": 22,
+      "pixels": 3966,
+      "sha256": "1b50a59b3a378e7c7e71ec070e00799b933a0a882d5d7b6b81f9178f5a544e43"
+    },
+    "interval": {
+      "kind": "watch",
+      "palette": "orange",
+      "colors": 19,
+      "pixels": 3887,
+      "sha256": "37be6745be6198b2c7ec544e409bb9bb89e17b58ed1f35925527fe680b6161e7"
+    },
+    "checklist": {
+      "kind": "clipboard",
+      "palette": "mint",
+      "colors": 21,
+      "pixels": 4343,
+      "sha256": "b89080cbb5454118088a4778d2ddacc5be92b0aef11dc38f87a9fe0e11dbd9f6"
+    },
+    "pdf-merge": {
+      "kind": "sheets",
+      "palette": "blue",
+      "colors": 18,
+      "pixels": 4739,
+      "sha256": "c19929a5b687c06c845072d24c67e6144c1b0512c99d74f2a5f328dd3329e658"
+    },
+    "pdf-split": {
+      "kind": "sheets",
+      "palette": "purple",
+      "colors": 18,
+      "pixels": 4739,
+      "sha256": "b8188032fcc22f5c86eac8154745fdd4621a8b1c2d5ade86cac96d455e232a3d"
+    },
+    "pdf-delete": {
+      "kind": "sheets",
+      "palette": "pink",
+      "colors": 18,
+      "pixels": 4739,
+      "sha256": "08165200571f67423767dea641caefa1067c3e0518a73450ac8eed558f4e16ae"
+    },
+    "batch-images": {
+      "kind": "photos",
+      "palette": "mint",
+      "colors": 22,
+      "pixels": 5073,
+      "sha256": "9264b92adb0de0f22a54f1586afd96f8956b577678a5cde0a5a83f7d63359665"
+    },
+    "id-photo": {
+      "kind": "frame",
+      "palette": "blue",
+      "colors": 26,
+      "pixels": 4368,
+      "sha256": "720751d506e603fa841f01c8b549eab4c2c1ef111d5cf87a838430e0c724969d"
+    },
+    "signature": {
+      "kind": "pen",
+      "palette": "purple",
+      "colors": 26,
+      "pixels": 2739,
+      "sha256": "86017d365950877c8b5eef03ded85be4b1dc2dc53b80349791712b43887edb53"
+    },
+    "vat": {
+      "kind": "receipt",
+      "palette": "orange",
+      "colors": 17,
+      "pixels": 4164,
+      "sha256": "4974d3d124f5d1ca8d8e162d81fd8965c5267829696e41dc8cd97b650e131ed6"
+    },
+    "pay": {
+      "kind": "wallet",
+      "palette": "mint",
+      "colors": 23,
+      "pixels": 4107,
+      "sha256": "0d3aaa41aa6f2470b2f796e230234f950af00638f0147067eb6b2f92ab81f49c"
+    },
+    "business-days": {
+      "kind": "calendar",
+      "palette": "mint",
+      "colors": 18,
+      "pixels": 4511,
+      "sha256": "d192cb01707467966ed1ca99f492df45354128c2ee570dcaec742236b8b4ba48"
+    },
+    "text-diff": {
+      "kind": "book",
+      "palette": "purple",
+      "colors": 19,
+      "pixels": 4604,
+      "sha256": "d620ea17d289af1a95e78fca6385a5b6585c982d47a9241ae364f4b61378d46d"
+    },
+    "replace": {
+      "kind": "pencil",
+      "palette": "orange",
+      "colors": 26,
+      "pixels": 2722,
+      "sha256": "8c8a38bb65cebba8b806fc44aa0cae713b8d1ac80b86cd5e8a63caf40bb723eb"
+    },
+    "metadata": {
+      "kind": "photo",
+      "palette": "purple",
+      "colors": 26,
+      "pixels": 4368,
+      "sha256": "f52eda9499823a22d5c286c6c41b4da78473c4a4e5914a758b6f5db6765a6eed"
+    },
+    "stock-average": {
+      "kind": "bucket",
+      "palette": "blue",
+      "colors": 23,
+      "pixels": 3754,
+      "sha256": "e4a0b29fdc02594349e35b74c47d36b2e8428714590eadf221eb472f5f9a8ab4"
+    },
+    "saju-lottery": {
+      "kind": "ticket",
+      "palette": "purple",
+      "colors": 18,
+      "pixels": 4238,
+      "sha256": "cf5be0bf6a2b375283ee2ebd7dcc6416446174aa336df2afe3fc4693617047b7"
+    },
+    "timer": {
+      "kind": "watch",
+      "palette": "blue",
+      "colors": 18,
+      "pixels": 4651,
+      "sha256": "1508cf931bfa5a28b00e31b3632579a0844bafb51ee0245636158c74aae46eea"
+    },
+    "compound": {
+      "kind": "coins",
+      "palette": "gold",
+      "colors": 22,
+      "pixels": 3982,
+      "sha256": "a250debe8441f5587c0c516ecf50fd73f29edef5f309330f3a4b9ef6e5efb666"
+    },
+    "pdf-jpg": {
+      "kind": "sheets",
+      "palette": "orange",
+      "colors": 18,
+      "pixels": 4739,
+      "sha256": "1427c7df890ccb97b2d43f69ce12de6a3131feac0674f7aec1b5a3a73055d2fb"
+    },
+    "spelling": {
+      "kind": "pencil",
+      "palette": "gold",
+      "colors": 21,
+      "pixels": 2722,
+      "sha256": "ec918942e84bd700861930c6246b179bc0f38a3da9b317e284a08e29e8e6f6ef"
+    },
+    "lunar": {
+      "kind": "calendar",
+      "palette": "purple",
+      "colors": 23,
+      "pixels": 4778,
+      "sha256": "caf674f870fd3a65d71cbd52466cc06e870ac656c34688407f0199d32b6b5c3d"
+    },
+    "morse": {
+      "kind": "robot",
+      "palette": "mint",
+      "colors": 22,
+      "pixels": 3800,
+      "sha256": "705ef0e9e946ac55f7e0fde31ff9b8d708467b3c05eaca5cad3e271ca6b09dc1"
+    }
+  }
+}

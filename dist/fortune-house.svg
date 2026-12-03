@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">
+<defs><pattern id="lattice" width="70" height="70" patternUnits="userSpaceOnUse"><path d="M0 0H70V70H0ZM35 0V70M0 35H70M0 0L70 70M70 0L0 70" fill="none" stroke="#c18d46" stroke-opacity=".18" stroke-width="2"/></pattern><linearGradient id="wood" x2="0" y2="1"><stop stop-color="#7b2028"/><stop offset="1" stop-color="#291526"/></linearGradient></defs>
+<path fill="#101c30" d="M0 0h1200v900H0z"/><path fill="url(#lattice)" d="M0 0h1200v900H0z"/>
+<circle cx="600" cy="260" r="190" fill="#dfb55d" opacity=".06"/>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M70 260Q270 280 375 125Q590 215 825 125Q940 280 1130 260L1040 310H160Z" fill="#152d38" stroke="#dbba6d" stroke-width="7"/>
+<path d="M100 267Q300 275 380 151M1100 267Q900 275 820 151M380 151Q600 235 820 151" stroke="#3b8b84" stroke-width="14"/>
+<path d="M180 310H1020V355H180Z" fill="#aa342e" stroke="#e4b866" stroke-width="5"/>
+<path d="M200 335H1000" stroke="#1ca898" stroke-width="13"/>
+<path d="M215 370H985V880H215Z" fill="url(#wood)" stroke="#b98049" stroke-width="8"/>
+<path d="M245 400H575V865H245ZM625 400H955V865H625Z" fill="url(#lattice)" stroke="#dda65e" stroke-width="6"/>
+<path d="M600 365V900" stroke="#deb568" stroke-width="9"/>
+<circle cx="563" cy="630" r="16" stroke="#e4b866" stroke-width="5"/><circle cx="637" cy="630" r="16" stroke="#e4b866" stroke-width="5"/>
+<!-- Stylized curling guardian dragon -->
+<path d="M145 590C5 475 245 475 145 400C30 315 20 470 90 440C160 400 0 570 118 690" stroke="#2c9a91" stroke-width="35"/>
+<path d="M122 399l-18-47 44 22 32-37 5 56 31 24-54 29-49-20Z" fill="#247f83" stroke="#d9b35c" stroke-width="5"/><circle cx="159" cy="400" r="6" fill="#f6dc85"/>
+<path d="M190 421q55 12 30 40M143 437q-40 24-54 3M110 482l31 16M96 540l24 19M111 594l23 24" stroke="#e2bb64" stroke-width="5"/>
+<!-- Playful horned dokkaebi guardian mask -->
+<path d="M1022 521l-6-63 43 36 46-36-8 63" fill="#b94a39" stroke="#e5b45e" stroke-width="5"/>
+<path d="M1005 517Q1065 474 1122 517L1113 602Q1060 662 1012 602Z" fill="#aa3439" stroke="#e4b866" stroke-width="5"/>
+<path d="M1023 540l24 8M1097 540l-24 8M1058 550l-8 28h21M1033 597q28 19 55-1" stroke="#f5d689" stroke-width="6"/>
+<circle cx="1037" cy="557" r="5" fill="#101c30"/><circle cx="1081" cy="557" r="5" fill="#101c30"/>
+<path d="M1040 601v-13m38 13v-13" stroke="#fff0cc" stroke-width="7"/>
+<path d="M40 740q50-50 100 0t100 0M960 740q50-50 100 0t100 0" stroke="#d6a957" stroke-opacity=".45" stroke-width="3"/>
+</g></svg>
