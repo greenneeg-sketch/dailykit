@@ -1,4 +1,4 @@
-/* 하루도구 '모눈 노트' 테마 (2026-12-05). 밝은 화면에만 적용하고, 어두운 화면은 기존 스타일을 그대로 쓴다. */
+/* 하루도구 '모눈 노트' 테마 (2026-12-05). 밝은 화면과 어두운 화면(파일 끝 '밤 노트')을 함께 정의한다. */
 :root:not([data-theme=dark]){
   --nb-paper:#F7F9FB;--nb-grid:#DDE6F1;--nb-ink:#1B2A4A;--nb-ink-2:#3D4C68;--nb-rule:#B9C7DA;--nb-marker:#FFE45C;
   --ink:#1B2A4A;--muted:#4A5873;--line:#B9C7DA;--bg:#F7F9FB;--accent:#2E6BD6;--green:#2E6BD6;--navy:#1B2A4A;
@@ -65,3 +65,40 @@
 [data-theme=dark] .nb-memo{background:#3B3416;color:#FFF3B0}
 [data-theme=dark] .nb-memo a{background:#FFE45C;color:#1B2A4A}
 @media (prefers-reduced-motion:reduce){:root:not([data-theme=dark]) .card:hover{transform:none}}
+
+/* 어두운 화면: 밤에 펼친 남색 모눈 노트 (2026-12-05) */
+:root[data-theme=dark]{
+  --nb-paper:#111A2C;--nb-grid:#1C2840;--nb-ink:#E6ECF7;--nb-ink-2:#B9C5DA;--nb-rule:#4A5B7A;--nb-edge:#C5D2EA;--nb-shadow:#55688C;--nb-marker:#FFE45C;
+  --bg:#111A2C;--surface:#17223A;--ink:#E6ECF7;--muted:#B9C5DA;--line:#4A5B7A;
+}
+:root[data-theme=dark] body{
+  font-family:'IBM Plex Sans KR',-apple-system,BlinkMacSystemFont,'Noto Sans KR',sans-serif;
+  background-color:var(--nb-paper);
+  background-image:linear-gradient(var(--nb-grid) 1px,transparent 1px),linear-gradient(90deg,var(--nb-grid) 1px,transparent 1px);
+  background-size:20px 20px;
+}
+:root[data-theme=dark] main :is(h1,h2){font-family:'Black Han Sans','IBM Plex Sans KR',sans-serif;font-weight:400;letter-spacing:-.3px}
+:root[data-theme=dark] main h1{font-size:clamp(30px,6vw,40px);line-height:1.25}
+:root[data-theme=dark] header{background:#0C1322;border-bottom:2px solid var(--nb-edge)}
+:root[data-theme=dark] header .brand{font-family:'Black Han Sans',sans-serif;font-weight:400;font-size:26px;letter-spacing:-.3px}
+:root[data-theme=dark] header .attendance-nav{color:#1B2A4A!important;background:var(--nb-marker);border-color:var(--nb-marker)}
+:root[data-theme=dark] .searchbox{background:var(--surface);border:2px solid var(--nb-edge);border-radius:8px;box-shadow:3px 3px 0 var(--nb-shadow)}
+:root[data-theme=dark] .work{background:var(--surface);border:2px solid var(--nb-edge);border-radius:10px;box-shadow:4px 4px 0 var(--nb-shadow)}
+:root[data-theme=dark] .work :is(input,select,textarea){border:1.5px solid var(--nb-rule);border-radius:6px}
+:root[data-theme=dark] .work :is(input,select,textarea):focus{border-color:var(--nb-edge)}
+:root[data-theme=dark] .result{background:#0C1322;border:1.5px solid var(--nb-edge);border-radius:8px;color:#FFFFFF}
+:root[data-theme=dark] .card{background:var(--surface);border:1.5px solid var(--nb-edge);border-radius:8px;box-shadow:none}
+:root[data-theme=dark] .card:hover{box-shadow:3px 3px 0 var(--nb-shadow);transform:translate(-1px,-1px)}
+:root[data-theme=dark] .primary{background:var(--nb-marker);border-color:var(--nb-marker);color:#1B2A4A;box-shadow:none;border-radius:6px}
+:root[data-theme=dark] .primary:hover{background:#FFEC8A}
+:root[data-theme=dark] :is(.secondary,.back){background:var(--surface);border:1.5px solid var(--nb-edge);color:var(--nb-ink);border-radius:6px}
+:root[data-theme=dark] .category-item{background:var(--surface);border:1.5px solid var(--nb-edge);border-radius:8px 8px 2px 2px;border-bottom-width:4px}
+:root[data-theme=dark] .chip{border:1.5px solid var(--nb-rule);border-radius:6px;background:var(--surface);color:var(--nb-ink)}
+:root[data-theme=dark] .chip.active{background:var(--nb-ink);border-color:var(--nb-ink);color:#111A2C}
+:root[data-theme=dark] :is(.more-tools,.home-help,.tool-help,.related-help,.editorial-card){background:var(--surface);border:1.5px solid var(--nb-edge);border-radius:8px}
+:root[data-theme=dark] .tool-help table{white-space:normal;text-align:left}
+:root[data-theme=dark] th{background:#22314F;color:var(--nb-ink)}
+:root[data-theme=dark] :is(th,td){border-bottom-color:#2E3D5C}
+:root[data-theme=dark] .nb-asks a{background:var(--surface);border-color:var(--nb-rule);color:var(--nb-ink)}
+:root[data-theme=dark] .nb-asks a:hover{border-color:var(--nb-edge)}
+@media (prefers-reduced-motion:reduce){:root[data-theme=dark] .card:hover{transform:none}}
