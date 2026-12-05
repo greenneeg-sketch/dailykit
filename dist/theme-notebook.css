@@ -1,0 +1,67 @@
+/* 하루도구 '모눈 노트' 테마 (2026-12-05). 밝은 화면에만 적용하고, 어두운 화면은 기존 스타일을 그대로 쓴다. */
+:root:not([data-theme=dark]){
+  --nb-paper:#F7F9FB;--nb-grid:#DDE6F1;--nb-ink:#1B2A4A;--nb-ink-2:#3D4C68;--nb-rule:#B9C7DA;--nb-marker:#FFE45C;
+  --ink:#1B2A4A;--muted:#4A5873;--line:#B9C7DA;--bg:#F7F9FB;--accent:#2E6BD6;--green:#2E6BD6;--navy:#1B2A4A;
+}
+:root:not([data-theme=dark]) body{
+  font-family:'IBM Plex Sans KR',-apple-system,BlinkMacSystemFont,'Noto Sans KR',sans-serif;
+  background-color:var(--nb-paper);
+  background-image:linear-gradient(var(--nb-grid) 1px,transparent 1px),linear-gradient(90deg,var(--nb-grid) 1px,transparent 1px);
+  background-size:20px 20px;
+}
+/* 제목: 굵은 손글씨 느낌의 제목체 */
+:root:not([data-theme=dark]) main :is(h1,h2){font-family:'Black Han Sans','IBM Plex Sans KR',sans-serif;font-weight:400;letter-spacing:-.3px}
+:root:not([data-theme=dark]) main h1{font-size:clamp(30px,6vw,40px);line-height:1.25}
+
+/* 머리글: 남색 띠 대신 종이 위 잉크 선 */
+:root:not([data-theme=dark]) header{background:#FFFFFF;color:var(--nb-ink);border-bottom:2px solid var(--nb-ink)}
+:root:not([data-theme=dark]) header :is(a,span,label){color:var(--nb-ink)}
+:root:not([data-theme=dark]) header .brand{font-family:'Black Han Sans',sans-serif;font-weight:400;font-size:26px;letter-spacing:-.3px}
+:root:not([data-theme=dark]) header .brand-en{color:var(--nb-ink-2)}
+:root:not([data-theme=dark]) header .attendance-nav{color:var(--nb-ink)!important;border-color:var(--nb-ink);background:var(--nb-marker)}
+:root:not([data-theme=dark]) header .member-link{border-color:var(--nb-ink)}
+:root:not([data-theme=dark]) header select{background:#FFFFFF;color:var(--nb-ink);border:1.5px solid var(--nb-ink)}
+:root:not([data-theme=dark]) header .language-switch{border-color:var(--nb-ink);background:#FFFFFF}
+:root:not([data-theme=dark]) header .language-switch :is(a,button)[aria-current=true],:root:not([data-theme=dark]) header .language-switch .active{background:var(--nb-ink);color:#FFFFFF}
+:root:not([data-theme=dark]) header .home-install-button{background:#FFFFFF;color:var(--nb-ink);border:1.5px solid var(--nb-ink)}
+
+/* 검색창·작업 영역: 잉크 테두리와 엇갈린 그림자 */
+:root:not([data-theme=dark]) .searchbox{border:2px solid var(--nb-ink);border-radius:8px;box-shadow:3px 3px 0 var(--nb-ink)}
+:root:not([data-theme=dark]) .work{border:2px solid var(--nb-ink);border-radius:10px;box-shadow:4px 4px 0 var(--nb-ink)}
+:root:not([data-theme=dark]) .work :is(input,select,textarea){border:1.5px solid var(--nb-rule);border-radius:6px;background:#FFFFFF}
+:root:not([data-theme=dark]) .work :is(input,select,textarea):focus{border-color:var(--nb-ink)}
+:root:not([data-theme=dark]) .result{background:var(--nb-ink);border-color:var(--nb-ink);border-radius:8px}
+
+/* 도구 카드: 색인 카드 */
+:root:not([data-theme=dark]) .card{background:#FFFFFF;border:1.5px solid var(--nb-ink);border-radius:8px;box-shadow:none}
+:root:not([data-theme=dark]) .card:hover{border-color:var(--nb-ink);box-shadow:3px 3px 0 var(--nb-ink);transform:translate(-1px,-1px)}
+
+/* 버튼 */
+:root:not([data-theme=dark]) .primary{background:var(--nb-ink);border-color:var(--nb-ink);color:#FFFFFF;box-shadow:none;border-radius:6px}
+:root:not([data-theme=dark]) .primary:hover{background:#0F1A33}
+:root:not([data-theme=dark]) :is(.secondary,.back){background:#FFFFFF;border:1.5px solid var(--nb-ink);color:var(--nb-ink);border-radius:6px}
+
+/* 분야: 노트 인덱스 탭 */
+:root:not([data-theme=dark]) .category-item{background:#FFFFFF;border:1.5px solid var(--nb-ink);border-radius:8px 8px 2px 2px;border-bottom-width:4px}
+:root:not([data-theme=dark]) .chip{border:1.5px solid var(--nb-rule);border-radius:6px;color:var(--nb-ink)}
+:root:not([data-theme=dark]) .chip.active{background:var(--nb-ink);border-color:var(--nb-ink);color:#FFFFFF}
+
+/* 설명·가이드 영역 */
+:root:not([data-theme=dark]) :is(.more-tools,.home-help,.tool-help,.related-help){background:#FFFFFF;border:1.5px solid var(--nb-ink);border-radius:8px}
+:root:not([data-theme=dark]) .tool-help table{white-space:normal;text-align:left}
+:root:not([data-theme=dark]) th{background:#E9F0F9;color:var(--nb-ink)}
+:root:not([data-theme=dark]) th,:root:not([data-theme=dark]) td{border-bottom-color:#D3DDEA}
+:root:not([data-theme=dark]) .editorial-card{background:#FFFFFF;border:1.5px solid var(--nb-ink);border-radius:8px}
+
+/* 홈: 할 일 문장 버튼, 이번 주 메모 */
+.nb-asks{display:flex;flex-wrap:wrap;gap:8px;margin:0;grid-column:1/-1}
+.home-intro{row-gap:18px}
+.nb-asks a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1.5px solid var(--line);border-radius:999px;background:var(--surface,#fff);font-size:14px;font-weight:500;color:var(--ink)}
+.nb-asks a:hover{border-color:var(--ink)}
+.nb-memo{max-width:1280px;margin:22px auto 6px;padding:18px 20px;border-radius:4px;background:#FFE45C;color:#1B2A4A;transform:rotate(-.4deg)}
+.nb-memo h2{margin:0 0 6px;font-size:18px}
+.nb-memo p{margin:0 0 10px;font-size:15px;line-height:1.6}
+.nb-memo a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:6px;background:#1B2A4A;color:#FFFFFF;font-size:14px;font-weight:700}
+[data-theme=dark] .nb-memo{background:#3B3416;color:#FFF3B0}
+[data-theme=dark] .nb-memo a{background:#FFE45C;color:#1B2A4A}
+@media (prefers-reduced-motion:reduce){:root:not([data-theme=dark]) .card:hover{transform:none}}
